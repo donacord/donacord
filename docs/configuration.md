@@ -1,13 +1,13 @@
 ## Configuration
-Settings can be edited in endcord UI with `endcord --settings` argument or `settings` command inside endcord.  
-Theme can be edited in endcord UI with `endcord --settings-theme` argument or `settings-theme` command inside endcord.  
+Settings can be edited in donacord UI with `donacord --settings` argument or `settings` command inside donacord.  
+Theme can be edited in donacord UI with `donacord --settings-theme` argument or `settings-theme` command inside donacord.  
 Settings, logs, state, themes, extensions etc. location:
-- On Linux: `~/.config/endcord/` or `$XDG_DATA_HOME/endcord/`  
-- On Windows: `%USERPROFILE%/AppData/Local/endcord/`  
-- On macOS: `~/Library/Application Support/endcord/`  
-- Or run `open_config_dir` command inside endcord.
+- On Linux: `~/.config/donacord/` or `$XDG_DATA_HOME/donacord/`  
+- On Windows: `%USERPROFILE%/AppData/Local/donacord/`  
+- On macOS: `~/Library/Application Support/donacord/`  
+- Or run `open_config_dir` command inside donacord.
 
-Run `endcord -h` or `endcord --help` to see available command arguments.  
+Run `donacord -h` or `donacord --help` to see available command arguments.  
 
 Note: always put string in `""`. To use `"` inside the string escape it like this: `\"`. To use `\` escape it like this: `\\`. These are counted as single character.  
 
@@ -144,12 +144,12 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
     Font height/width ratio is automatically queried from terminal. But it may fail, in that case default `2.25` value is used.  
     If pictures appear wider or narrower change this to value = `char_w / char_h`, eg. `18 / 8 = 2.25`.
 - `inline_media = True`  
-    Draw inline images in chat. Requires media support (not endcord-lite).  
+    Draw inline images in chat. Requires media support (not donacord-lite).  
     Inline images are not available on windows.
 - `inline_media_height = 14`  
     Height of DISPLAYED image in chat. In number of characters.
 - `inline_media_quality = "low"`  
-    Quality of downloaded image thumb for chat inline media. Has no effect in endcord-lite.  
+    Quality of downloaded image thumb for chat inline media. Has no effect in donacord-lite.  
     Possible options are: `lossless`, `high`, `'low`.
 - `rpc_external = True`  
     Whether to use external resources for Rich Presence (like custom pictures).
@@ -206,9 +206,9 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
     If disabled, wont be able to receive nor start calls and calls wont ring.
 - `call_silence_threshold = -30`  
     Silence detection threshold for sound transmitted in voice calls. Value is in dB.  
-    This can be conveniently tuned by using `endcord --vumeter` flag or `vumeter` command.  
+    This can be conveniently tuned by using `donacord --vumeter` flag or `vumeter` command.  
     If system mic volume is too low, actual sound may be detected as silence, decrease this value until voice can be heard properly.  
-    Increase it if endcord is constantly sending noise when its silence.  
+    Increase it if donacord is constantly sending noise when its silence.  
     Set to `0` to disable silence detection (sound will be constantly sent and will use more bandwidth).  
 - `call_opus_mode = "voip"`  
     This setting changes quality of the sent audio, higher quality means more network usage and higher sound delay. Options: `lowdelay`, `voip`, `audio`.  
@@ -218,7 +218,7 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
     If True, call will use faster mixer that uses less CPU but might result in lower audio quality.  
 - `call_noise_suppression = True`  
     Run noise suppression on audio recorded from microphone. Audio will be downmixed to mono.  
-    To use this, either install rnnoise on the system, or build endcord with `--bundle-rnnoise` build.py script argument.
+    To use this, either install rnnoise on the system, or build donacord with `--bundle-rnnoise` build.py script argument.
 - `call_x264_bitrate = 1600`  
     Bitrate (Kbps) of libx264-encoded transmitted video in a voice call.  
     On poor network, ping will slowly grow, then decrease this value.
@@ -254,16 +254,16 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
     Path to audio file played when user leaves current voice call.
 - `custom_media_player = None`  
     Custom script, command, or path to executable that will be used to play media. Dont forget to make it executable.  
-    Prebuilt script already exists [here](https://github.com/sparklost/endcord/blob/main/tools/endcord-custom-media.sh), configuration instructions are in the script.  
+    Prebuilt script already exists [here](https://github.com/sparklost/donacord/blob/main/tools/donacord-custom-media.sh), configuration instructions are in the script.  
     File path will be passed as first argument. Do not use command arguments, write wrapper script that will pass file to it.  
     If paired with `custom_media_hint`, the script can be made to decide between multiple media players based on media type.
 - `custom_media_blacklist = None`  
-    List of media types to be ignored for custom media player that will be handled by endcord instead.  
+    List of media types to be ignored for custom media player that will be handled by donacord instead.  
     Available options: `"img"`, `"gif"`, `"video"`, `"audio"`, `"URL"`, `"YT"`.  
     Example to skip only images and gifs: `["img", "gif"]`.
 - `custom_media_terminal = False`  
     If custom media player is supposed to be opened in terminal, set this to `True`.  
-   This will "pause" endcord drawing while media is playing.
+   This will "pause" donacord drawing while media is playing.
 - `custom_media_hint = False`  
     Whether to pass media type (same as in `custom_media_blacklist`) to the `custom_media_player` command as a second argument, after file path. This is useful for custom scripts.
 - `yt_dlp_path = "yt-dlp"`  
@@ -275,15 +275,15 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
 - `yt_in_mpv = False`  
     Whether to open youtube links in mpv or in browser.  
 - `check_for_updates = 1`  
-    Check for endcord and all extensions updates. Set to `None` or 0 to disable.
+    Check for donacord and all extensions updates. Set to `None` or 0 to disable.
     1 - Show popup if there are updates  
     2 - Show popup and send desktop notification  
-    3 - Only check endcord, and don't send desktop notification  
-    4 - Only check endcord, and send desktop notification
+    3 - Only check donacord, and don't send desktop notification  
+    4 - Only check donacord, and send desktop notification
 - `check_update_interval = 1`  
-    How often to check for endcord and extensions updates, in days.
+    How often to check for donacord and extensions updates, in days.
 - `automatic_extension_update = 1`  
-    Automatically update extensions to latest version supporting current endcord version. Will run only after check for updates.
+    Automatically update extensions to latest version supporting current donacord version. Will run only after check for updates.
     0 - Do not update automatically  
     1 - Only update official extensions  
     2 - Update ALL installed extensions (warning: this will download and execute unverified code!)  
@@ -296,7 +296,7 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
 - `custom_user_agent = None`  
     Custom [user agent string](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/User-Agent) for `client_properties`.  
     Default user agent is Firefox for `anonymous` and discord desktop client for `default` client properties.  
-    User agent should not be changed unless the [default ones](https://github.com/sparklost/endcord/blob/main/endcord/client_properties.py) are very outdated.  
+    User agent should not be changed unless the [default ones](https://github.com/sparklost/donacord/blob/main/donacord/client_properties.py) are very outdated.  
     Setting wrong user agent can make you more suspicious to discord spam filter! Make sure user agent string matches your OS.
 - `send_x_super_properties = True`  
     Enable sending X-Super-Properties header containing system information. May reduce suspicion risk.  
@@ -359,7 +359,7 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
     Formatting for right side of title line. See [format_status](#format_status) for more info.
 - `format_subtitle_line = "─%tabs"`  
     Formatting for subtitle line - drawn below title line, only if there is content. See [format_status](#format_status) for more info.
-- `format_title_tree = " endcord  %task"`  
+- `format_title_tree = " donacord  %task"`  
     Formatting for channel tree title line. See [format_status](#format_status) for more info. Set to `None` to disable.
 - `format_rich = "%type %name - %state - %details"`  
     Formatting for rich presence string used in `format_status`. See [format_rich](#format_rich) for more info.
@@ -452,7 +452,7 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
     Use truecolor for media rendering. Works only for `media_use_blocks`.
 - `media_slow_load_delay = 0`  
     Delay between drawing each line of inline media. Adds "retro image loading" effect. Recommended value: 0.01-0.1.  
-    Note that endcord will be graphically unresponsive until all images are rendered.
+    Note that donacord will be graphically unresponsive until all images are rendered.
 - `media_ascii_palette = "  ..',:;c*loexk#O0XNW"`  
     Characters used to draw in terminal. From darkest to brightest. Same character can be repeated. Number of characters is not fixed.
 - `media_saturation = 1.2`  
@@ -462,7 +462,7 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
 
 ### Colors and attributes
 Colors are part of the theme, configured as 2 or 3 values in a list: `[foreground, background, attribute]`  
-Foreground and background are ANSI color codes. To print all available colors with codes run: `endcord --colors`.  
+Foreground and background are ANSI color codes. To print all available colors with codes run: `donacord --colors`.  
 Colors can also be set as RGB like this `(0, 124, 255)`. Alternatively hex color code can be used too, make sure its in `"` quotes and is starting with `#`.  
 -1 is terminal default color (bg or fg individually). Set entire color pair to `None` to use terminal default fg and bg colors.  
 Attribute is optional string: `"b"/"bold"`, `"u"/"underline"`, `"i"/"italic"`
@@ -625,7 +625,7 @@ Note: everything after `%content` may be pushed to newline.
 - `%tabs` - all tabs formatted with `format_tabs` then joined with `tabs_separator`
 - `%slowmode` - `Slowmode: hh:mm:ss` if slowmode is enabled, otherwise its hidden
 - `%chain` - Prefix of currently pressed keybinding chain, eg `C-y-`
-- `%app_name` - default is `endcord`, can be changed with `ENDCORD_APP_NAME` environment variable
+- `%app_name` - default is `donacord`, can be changed with `DONACORD_APP_NAME` environment variable
 - `%vim_mode` - Uses strings from `vim_mode_strings` option when `vim_mode` is ON
 
 ### format_rich
@@ -677,7 +677,7 @@ Note: everything after `%content` may be pushed to newline.
     Allow for launching multiple instances of same app.
 - `gtk_dark_theme: true`  
     Whether to use dark GTK theme for the window.
-- `app_name: "Endcord"`  
+- `app_name: "Donacord"`  
     Only changes title of the window.
 - `emoji_media: true`  
     Enable drawing image emoji.

@@ -46,7 +46,7 @@ Anything preceded by `*` is optional. Eg. `*[num]` means number can be omitted.
 - `copy_message`  
     Copy selected message contents to clipboard.
 - `copy_attachment`  
-    Download and copy selected attachment to clipboard. Only file reference is sent to clipboard, so if endcord is closed, file will likely be missing.  
+    Download and copy selected attachment to clipboard. Only file reference is sent to clipboard, so if donacord is closed, file will likely be missing.  
 - `spoil *[num]`  
     Reveal one-by-one spoiler in selected message or specific spoiler index (spoiler image index starts from 1000).
 - `copy_channel_link *<#[channel_id]>`  
@@ -179,9 +179,9 @@ Anything preceded by `*` is optional. Eg. `*[num]` means number can be omitted.
 - `redraw`  
     Redraw UI if it ever gets messed up.
 - `switch_profile [name/num]`  
-    Switch to different local profile, as available in profile manager. Profiles will be shown in assist. Current session will be ended and new one will be initialized. Log will be cleaned because this completely restarts endcord.
+    Switch to different local profile, as available in profile manager. Profiles will be shown in assist. Current session will be ended and new one will be initialized. Log will be cleaned because this completely restarts donacord.
 - `check_for_updates *open`  
-    Check endcord and extensions for updates and optionally open github release for new endcord version.
+    Check donacord and extensions for updates and optionally open github release for new donacord version.
 - `install_extension *[url]`  
     Install extension from specified git url. Or use `repo_owner/repo_name`, which assumes github.  
     If url is not provided it will update all installed extensions.
@@ -213,9 +213,9 @@ Anything preceded by `*` is optional. Eg. `*[num]` means number can be omitted.
 - `documentation`  
     Open documentation viewer.
 - `about`  
-    Show info about endcord.
+    Show info about donacord.
 - `quit`  
-    Quit endcord.
+    Quit donacord.
 
 
 ## Commands that can be used only in command-bindings

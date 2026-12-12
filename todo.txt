@@ -1,8 +1,5 @@
-New project name ???
-Move website to projectname.github.io
-Add nightly builds
-
 CORE EASY:
+Fix article message content is altered
 Add inbox
 Add scheduled messages
 Add reminders
@@ -22,7 +19,7 @@ Add localization
 
 GTKCURSES:
 Add rgb support
-Add ascii/block inline images
+Add ascii/block inline images/media
 Add full inline media
 Add full/ascii/block media viewer (standalone popup player with UI)
 Add full/ascii/block video calls (standalone popup player with UI)
@@ -32,6 +29,5 @@ Patch python 3.15 using python 3.16 curses module to enable 255+ colors
 Update tui.py to support 255+ color pairs
 
 EXTENSIONS:
-endcord-zmachine (client side)
-endcord-p2p-network (name subject to change)
-endflux
+donacord-zmachine (client side)
+donacord-p2p-network (name subject to change)
