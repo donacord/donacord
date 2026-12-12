@@ -8,8 +8,8 @@
 <a href="https://github.com/sparklost/donacord?tab=readme-ov-file#building">Building</a> |
 <a href="https://github.com/sparklost/donacord/blob/main/docs/extensions.md">Extensions</a> |
 <a href="https://github.com/sparklost/donacord/blob/main/docs/faq.md">FAQ</a> |
-<a href="https://discord.gg/judQSxw5K2">Discord</a>
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#support">Support</a> |
+<a href="https://discord.gg/judQSxw5K2">Discord</a> |
+<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#support">Support</a>
 <img src="./.github/screenshots/01.png" alt="Screenshot 1" width="864">
 </div>
 
