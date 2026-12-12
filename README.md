@@ -23,7 +23,7 @@ Donacord is source-available licensed, and thus not open source, more details [h
 
 ## Features
 - Extremely low CPU and RAM usage (see [RAM usage](docs/faq.md#ram-usage))
-- Discord, [Spacebar](https://spacebar.chat/) (native) and [fluxer](https://fluxer.com/) (through [extension](https://github.com/sparklost/endflux)) support
+- Discord, [Spacebar](https://spacebar.chat/) (native) and [fluxer](https://fluxer.com/) (through [extension](https://github.com/sparklost/donaflux)) support
 - Vim-mode
 - Integrated RPC (only Rich Presence) and game detection
 - Mouse controls

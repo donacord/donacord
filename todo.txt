@@ -1,5 +1,4 @@
 CORE EASY:
-Fix article message content is altered
 Add inbox
 Add scheduled messages
 Add reminders
