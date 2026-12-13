@@ -31,7 +31,7 @@ jobs:
           SOURCE_REF: ${{ github.ref }}
         run: |
           gh workflow run deploy.yml \
-            --repo projectname/projectname.github.io \
+            --repo donacord/donacord.github.io \
             --ref main \
             -f version="$VERSION" \
             -f source_ref="$SOURCE_REF"
