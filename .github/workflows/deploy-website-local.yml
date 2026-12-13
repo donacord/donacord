@@ -1,4 +1,4 @@
-name: Deploy Website
+name: Deploy Website Local
 run-name: ${{ github.workflow }} for ${{ github.ref_name }}
 
 on:
