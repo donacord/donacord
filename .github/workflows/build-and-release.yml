@@ -220,10 +220,11 @@ jobs:
           compression-level: 0
 
       - name: Cancel workflow on failure
-        if: failure() && github.event_name == 'push'
+        if: failure() && (github.event_name == 'push' || inputs.ref)
         run: gh run cancel ${{ github.run_id }}
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
 
 
   build-windows:
@@ -334,10 +335,11 @@ jobs:
           compression-level: 0
 
       - name: Cancel workflow on failure
-        if: failure() && github.event_name == 'push'
+        if: failure() && (github.event_name == 'push' || inputs.ref)
         run: gh run cancel ${{ github.run_id }}
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
 
 
   build-macos-arm:
@@ -415,10 +417,11 @@ jobs:
           compression-level: 0
 
       - name: Cancel workflow on failure
-        if: failure() && github.event_name == 'push'
+        if: failure() && (github.event_name == 'push' || inputs.ref)
         run: gh run cancel ${{ github.run_id }}
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
 
 
   build-macos-intel:
@@ -496,10 +499,11 @@ jobs:
           compression-level: 0
 
       - name: Cancel workflow on failure
-        if: failure() && github.event_name == 'push'
+        if: failure() && (github.event_name == 'push' || inputs.ref)
         run: gh run cancel ${{ github.run_id }}
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
 
 
   draft-release:
