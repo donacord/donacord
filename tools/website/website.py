@@ -30,6 +30,7 @@ RELEASES_URL = "https://github.com/sparklost/donacord/releases"
 INSTALL_CMD = 'bash -c "$(curl -fsSL https://raw.githubusercontent.com/sparklost/donacord/main/tools/install.sh)"'
 DISCORD_URL = "https://discord.gg/judQSxw5K2"
 BUG_URL = "https://github.com/sparklost/donacord/issues"
+NIGHTLY_URL = "https://github.com/donacord/donacord-nightly/releases"
 RPC_URL = "https://github.com/sparklost/donacord-rpc"
 DONATE_URL = "https://ko-fi.com/sparklost"
 HOME_MD = f"""Hi! I don't know how to make websites. I only know how to make TUIs, so you get this instead.
@@ -42,6 +43,7 @@ HOME_MD = f"""Hi! I don't know how to make websites. I only know how to make TUI
 - [Browse the Wiki]({PAGES[2][1]})
 - [Explore Donacord Extensions]({PAGES[3][1]})
 - [Download a Binary]({RELEASES_URL}) — GitHub Releases
+- [Nightly Releases]({NIGHTLY_URL})
 
 ### Installation
 

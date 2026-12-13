@@ -5,6 +5,31 @@ on:
     tags:
       - '[0-9]*.[0-9]*.[0-9]*'
 
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+      version:
+        type: string
+      build_linux:
+        type: boolean
+        default: true
+      build_windows:
+        type: boolean
+        default: true
+      build_macos_arm:
+        type: boolean
+        default: true
+      build_macos_intel:
+        type: boolean
+        default: true
+      create_release:
+        type: boolean
+        default: false
+      use_cache:
+        type: boolean
+        default: false
+
   workflow_dispatch:
     inputs:
       build_linux:
@@ -27,6 +52,10 @@ on:
         description: 'Draft Release'
         type: boolean
         default: true
+      use_cache:
+        description: 'Use Nuitka cache'
+        type: boolean
+        default: false
 
 env:
   PYTHONUNBUFFERED: "1"
@@ -61,8 +90,22 @@ jobs:
     permissions:
       contents: read
       actions: write
+    env:
+      NUITKA_CACHE_DIR: ${{ github.workspace }}/.nuitka-cache
+      CCACHE_MAXSIZE: "2G"
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.ref && 'sparklost/donacord' || github.repository }}
+          ref: ${{ inputs.ref }}
+
+      - name: Cache Nuitka
+        if: inputs.use_cache
+        uses: actions/cache@v6
+        with:
+          path: .nuitka-cache
+          key: nuitka-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: nuitka-linux-
 
       - name: Install system dependencies
         run: |
@@ -152,8 +195,7 @@ jobs:
       - name: Archive artifacts
         shell: bash
         run: |
-          version=${GITHUB_REF#refs/tags/}
-          version=${version#refs/heads/}
+          version=${{ inputs.version || github.ref_name }}
           extra="README.md LICENSE com.sparklost.donacord.desktop donacord.svg docs/*.md"
           cd dist && mkdir -p docs && cp ../README.md ../LICENSE . && cp ../docs/*.md docs/
           cp ../tools/com.sparklost.donacord.desktop ../tools/icons/donacord.svg .
@@ -191,8 +233,21 @@ jobs:
     permissions:
       contents: read
       actions: write
+    env:
+      NUITKA_CACHE_DIR: ${{ github.workspace }}/.nuitka-cache
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.ref && 'sparklost/donacord' || github.repository }}
+          ref: ${{ inputs.ref }}
+
+      - name: Cache Nuitka
+        if: inputs.use_cache
+        uses: actions/cache@v6
+        with:
+          path: .nuitka-cache
+          key: nuitka-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: nuitka-windows-
 
       - name: Install system dependencies
         shell: bash
@@ -241,7 +296,7 @@ jobs:
         run: |
           args=()
           [[ "${WIN_USE_NUITKA}" == "true" ]] && args+=("--nuitka")
-          [[ "${WNDOWS_USE_CLANG}" != "true" ]] && args+=("--noclang")
+          [[ "${WIN_USE_CLANG}" != "true" ]] && args+=("--noclang")
           uv run build.py --level=FULL "${args[@]}"
 
       - name: Run build script [LITE]
@@ -249,7 +304,7 @@ jobs:
         run: |
           args=()
           [[ "${WIN_USE_NUITKA}" == "true" ]] && args+=("--nuitka")
-          [[ "${WNDOWS_USE_CLANG}" != "true" ]] && args+=("--noclang")
+          [[ "${WIN_USE_CLANG}" != "true" ]] && args+=("--noclang")
           uv run build.py --level=LITE "${args[@]}"
 
       - name: Run build script [GUI]
@@ -257,15 +312,14 @@ jobs:
         run: |
           args=()
           [[ "${WIN_USE_NUITKA}" == "true" ]] && args+=("--nuitka")
-          [[ "${WNDOWS_USE_CLANG}" != "true" ]] && args+=("--noclang")
+          [[ "${WIN_USE_CLANG}" != "true" ]] && args+=("--noclang")
           uv run build.py --toggle-windowed
           uv run build.py --level=FULL "${args[@]}"
 
       - name: Archive artifacts
         shell: bash
         run: |
-          version=${GITHUB_REF#refs/tags/}
-          version=${version#refs/heads/}
+          version=${{ inputs.version || github.ref_name }}
           extra="README.md LICENSE  docs/*.md"
           cd dist && mkdir -p docs && cp ../README.md ../LICENSE . && cp ../docs/*.md docs/
           7z a "donacord-$version-windows.zip" donacord.exe $extra
@@ -295,6 +349,9 @@ jobs:
       actions: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.ref && 'sparklost/donacord' || github.repository }}
+          ref: ${{ inputs.ref }}
 
       - name: Install system dependencies
         run: |
@@ -343,8 +400,7 @@ jobs:
       - name: Archive artifacts
         shell: bash
         run: |
-          version=${GITHUB_REF#refs/tags/}
-          version=${version#refs/heads/}
+          version=${{ inputs.version || github.ref_name }}
           extra="README.md LICENSE com.sparklost.donacord.desktop donacord.svg docs/*.md"
           cd dist && mkdir -p docs && cp ../README.md ../LICENSE . && cp ../docs/*.md docs/
           cp ../tools/com.sparklost.donacord.desktop ../tools/icons/donacord.svg .
@@ -374,6 +430,9 @@ jobs:
       actions: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.ref && 'sparklost/donacord' || github.repository }}
+          ref: ${{ inputs.ref }}
 
       - name: Install system dependencies
         run: |
@@ -422,8 +481,7 @@ jobs:
       - name: Archive artifacts
         shell: bash
         run: |
-          version=${GITHUB_REF#refs/tags/}
-          version=${version#refs/heads/}
+          version=${{ inputs.version || github.ref_name }}
           extra="README.md LICENSE com.sparklost.donacord.desktop donacord.svg docs/*.md"
           cd dist && mkdir -p docs && cp ../README.md ../LICENSE . && cp ../docs/*.md docs/
           cp ../tools/com.sparklost.donacord.desktop ../tools/icons/donacord.svg .
