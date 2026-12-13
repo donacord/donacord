@@ -42,7 +42,7 @@ HOME_MD = f"""Hi! I don't know how to make websites. I only know how to make TUI
 - [Read the README]({PAGES[1][1]})
 - [Browse the Wiki]({PAGES[2][1]})
 - [Explore Donacord Extensions]({PAGES[3][1]})
-- [Download a Binary]({RELEASES_URL}) — GitHub Releases
+- [Download a Binary]({RELEASES_URL})
 - [Nightly Releases]({NIGHTLY_URL})
 
 ### Installation
@@ -54,7 +54,7 @@ Copy and run the installer for Linux / MacOS: [donacord-installer.sh](copy:insta
 - [Source Code]({REPO_URL})
 - [Report a Bug]({BUG_URL})
 - [Join the Official Discord]({DISCORD_URL})
-- [Donacord-RPC]({RPC_URL}) — the miniature RPC-only client
+- [Donacord-RPC]({RPC_URL}) — Mminiature RPC-only client
 
 ### Support the Project
 
