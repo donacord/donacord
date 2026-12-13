@@ -457,7 +457,9 @@ def on_click(e):
 
     elif a.getAttribute("data-copy"):   # copy to clipboard
         e.preventDefault()
-        window.navigator.clipboard.writeText(INSTALL_CMD)
+        # show the command instead of copying to clipboard, ublock doesnt like this
+        # window.navigator.clipboard.writeText(INSTALL_CMD)
+        window.prompt("Copy the installer command with Ctrl+C", INSTALL_CMD)
 
     elif a.getAttribute("href").startswith("#"):   # go to this file anchor
         e.preventDefault()
