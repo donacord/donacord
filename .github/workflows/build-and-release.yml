@@ -53,7 +53,7 @@ on:
         type: boolean
         default: true
       use_cache:
-        description: 'Use Nuitka and Python cache'
+        description: 'Use GitHub cache'
         type: boolean
         default: false
 

@@ -27,7 +27,7 @@ def download(url, dest_path):
 def get_env():
     """Environment for build commands, without foreign flag variables on windows"""
     env = os.environ.copy()
-    if sys.platform == "win32":
+    if sys.platform in ("win32", "darwin"):
         for name in ("CFLAGS", "CXXFLAGS", "CPPFLAGS", "LDFLAGS"):
             env.pop(name, None)
     return env

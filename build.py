@@ -547,8 +547,8 @@ def get_cython_bins(directory="donacord_cython", startswith=None):
 
 
 def get_rplative_lib(name, directory="donacord"):
-    """Get relative path of rnnoise library in given directory"""
-    for filename in (f"{name}.so", f"{name}.dll", f"{name}librnnoise.dylib"):
+    """Get relative path of binary library in given directory"""
+    for filename in (f"{name}.so", f"{name}.dll", f"{name}.dylib"):
         path = os.path.join(directory, filename)
         if os.path.exists(path):
             return path
@@ -1083,7 +1083,7 @@ def build_rnnoise(clang):
         iprint(f"Error building RNNoise: {e}")
         return
     if lib_path and os.path.exists(lib_path):
-        shutil.copy2(lib_path, os.path.join("donacord", os.path.basename(lib_path)))
+        shutil.copy2(lib_path, os.path.join("donacord", "librnnoise" + os.path.splitext(lib_path)[1]))
     else:
         iprint("Failed building RNNoise")
 
@@ -1108,7 +1108,7 @@ def build_libopus(clang):
         iprint(f"Error building libopus: {e}")
         return
     if lib_path and os.path.exists(lib_path):
-        shutil.copy2(lib_path, os.path.join("donacord", os.path.basename(lib_path)))
+        shutil.copy2(lib_path, os.path.join("donacord", "libopus" + os.path.splitext(lib_path)[1]))
     else:
         iprint("Failed building libopus")
 
@@ -1207,6 +1207,7 @@ def build_with_pyinstaller(level, onedir, print_cmd=False):
         print(" ".join(cmd))
         sys.exit(0)
     fprint("Starting pyinstaller")
+    iprint(f"Used pyinstaller options: {cmd[5:]}")
     try:
         uvcompat.run(cmd, check=True)
     except subprocess.CalledProcessError as e:

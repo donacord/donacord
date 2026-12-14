@@ -4700,7 +4700,7 @@ class Donacord:
                 bkp_path = self.config["config_path"]
                 if self.config["theme_path"]:   # theme is in separate file
                     self.config["config_path"] = self.config["theme_path"]
-                need_restart = settings.main_tui(screen, config, defaults.theme, title="Theme")
+                need_restart = settings.main_tui(screen, self.config, defaults.theme, title="Theme")
                 self.config["config_path"] = bkp_path
             elif ui == 3:   # keybinding
                 from donacord import keybinding_settings
