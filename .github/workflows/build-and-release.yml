@@ -53,7 +53,7 @@ on:
         type: boolean
         default: true
       use_cache:
-        description: 'Use Nuitka cache'
+        description: 'Use Nuitka and Python cache'
         type: boolean
         default: false
 
@@ -110,7 +110,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt update --fix-missing
-          sudo apt install -y patchelf ccache lld build-essential libssl-dev zlib1g-dev \
+          sudo apt install -y patchelf ccache lld build-essential nasm libssl-dev zlib1g-dev \
             libbz2-dev libreadline-dev libsqlite3-dev wget curl libncursesw5-dev \
             xz-utils tk-dev libffi-dev liblzma-dev \
             pkg-config libgirepository-2.0-dev libcairo2-dev gir1.2-gtk-3.0 gir1.2-pango-1.0
@@ -145,18 +145,39 @@ jobs:
             sudo sed -i -E 's/(\+[0-9a-f~exp]+[-[0-9a-f~exp\.]*)//g' "$VERSION_FILE"
           fi
 
-      - name: Build custom Python
+      - name: Get ncurses version
         shell: bash
         run: |
-          chmod +x ./tools/build_python.sh
           CURSES_VERSION=$(sed -n '/^\[build\]/,/^\[/p' pyproject.toml | grep '^curses_tag' | cut -d '"' -f 2)
           if [ -z "$CURSES_VERSION" ]; then
             echo "Error: Could not extract curses_tag from pyproject.toml"
             exit 1
           fi
+          echo "CURSES_VERSION=$CURSES_VERSION" >> $GITHUB_ENV
+
+      - name: Restore Python cache
+        id: python-cache
+        if: inputs.use_cache
+        uses: actions/cache/restore@v6
+        with:
+          path: .cpython
+          key: cpython-linux-${{ env.LINUX_PYTHON_VERSION }}-${{ env.CURSES_VERSION }}
+
+      - name: Build custom Python
+        if: steps.python-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          chmod +x ./tools/build_python.sh
           args=("${LINUX_PYTHON_VERSION}")
           [[ "${LINUX_USE_CLANG}" == "true" ]] && args+=("clang")
           ./tools/build_python.sh "${args[@]}" curses "$CURSES_VERSION"
+
+      - name: Save Python cache
+        if: inputs.use_cache && steps.python-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .cpython
+          key: ${{ steps.python-cache.outputs.cache-primary-key }}
 
       - name: Install uv
         uses: astral-sh/setup-uv@v10.3.0

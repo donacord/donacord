@@ -416,8 +416,10 @@ def print_env_info():
         iprint(f"Git Commit   : {commit}")
         iprint(f"Git Branch   : {branch}")
         iprint(f"Modified     : {"Yes" if status else "No"}")
+        return commit if commit else None
     except Exception:
         iprint("Git Info     : Not a git repository or git not installed")
+        return None
 
 
 def check_deps(*deps):
@@ -808,6 +810,27 @@ def enable_extensions(enable=True, check_only=False, silent=False):
                 f.writelines(lines)
     if not check_only and not silent:
         fprint(f"Extensions are {"enabled" if enable else "disabled"}!")
+
+
+def set_git_commit(commit, length=8):
+    """Set GIT_COMMIT in scanutils.py to commit truncated to length chars."""
+    if commit is None:
+        return
+    target = f'GIT_COMMIT = "{commit[:length]}"\n'
+    path = "./donacord/utils.py"
+    with open(path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+    changed = False
+    for num, line in enumerate(lines):
+        if line.startswith("GIT_COMMIT = "):
+            if line == target:
+                break
+            lines[num] = target
+            changed = True
+            break
+    if changed:
+        with open(path, "w", encoding="utf-8") as f:
+            f.writelines(lines)
 
 
 def download_font(url, save_dir):
@@ -1491,7 +1514,8 @@ if __name__ == "__main__":
 
     if not os.environ.get("FIRST_RUN"):
         if not args.run:
-            print_env_info()
+            commit = print_env_info()
+            set_git_commit(commit)
         os.environ["FIRST_RUN"] = get_nice_python_version()
     elif os.environ["FIRST_RUN"] != get_nice_python_version() and not args.run:
         fprint(f"Switched to Python {get_nice_python_version()}")
@@ -1570,5 +1594,6 @@ if __name__ == "__main__":
             build_with_pyinstaller(args.level, args.onedir)
 
     enable_extensions(enable=True, silent=True)
+    set_git_commit("")
 
     sys.exit(0)
