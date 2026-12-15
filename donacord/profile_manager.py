@@ -964,7 +964,10 @@ def text_prompt(screen, description_text, prompts, init=None, mask=None, prompt_
     screen.clear()
     screen.bkgd(" ", curses.color_pair(1))
     description_text = "\n".join((" " * 2) + line.lstrip(" ") for line in description_text.split("\n"))
-    screen.addstr(1, 0, description_text, curses.color_pair(1))
+    try:
+        screen.addstr(1, 0, description_text, curses.color_pair(1))
+    except curses.error:
+        pass
     if bordered:
         draw_border(screen, 1)
 
