@@ -4234,11 +4234,11 @@ class Donacord:
                 self.prev_volume_in = value
                 if cmd_args["value"] > 200:
                     self.update_extra_line("Sorry, ONE LOUDER mode is not yet implemented :(")
-            if self.voice_gateway:
-                self.voice_gateway.set_volumes(self.state["volume_in"], self.state["volume_out"])
-                if cmd_args["value"] > 200:
-                    time.sleep(self.extra_line_delay)
-                self.update_call_extra_line()
+                if self.voice_gateway:
+                    self.voice_gateway.set_volumes(self.state["volume_in"], self.state["volume_out"])
+                    if cmd_args["value"] > 200:
+                        time.sleep(self.extra_line_delay)
+                    self.update_call_extra_line()
             utils.save_json(self.state, f"state_{self.profiles["selected"]}.json")
             if self.voice_call_list_open:
                 self.view_voice_call_list()

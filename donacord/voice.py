@@ -30,7 +30,10 @@ from donacord.portal import SCREENCAST_IFACE, Portal
 
 # safely import soundcard, in case there is no sound system
 try:
+    import warnings   # noqa
     import soundcard
+    from soundcard.mediafoundation import SoundcardRuntimeWarning
+    warnings.filterwarnings("ignore", category=SoundcardRuntimeWarning)
 except (AssertionError, RuntimeError):
     soundcard = False
 

@@ -2020,7 +2020,7 @@ class ChatGenerator:
                 continue
             if content:
                 content += "\n"
-            real_url = embed["main_url"] if "main_url" in embed and not embed_url.startswith("https://") else embed_url
+            real_url = embed["main_url"] if embed.get("main_url") and not embed_url.startswith("https://") else embed_url
             embed_start = pre_content_len + len(content)
             attachment = "main_url" not in embed
             url_ranges = []
@@ -2056,7 +2056,8 @@ class ChatGenerator:
                 quote_spans.append([len(content), len(content) + len(embed_url), embed_color])
                 content += embed_url
             else:
-                if self.show_embed_names and "youtube." not in embed["main_url"] and embed_type != "article":
+                main_url = embed["main_url"]
+                if self.show_embed_names and main_url and "youtube." not in main_url and embed_type != "article":
                     name = embed.get("name")
                     embed_url = trim_string(name if name else "Unnamed", self.trim_embed_url_size)
                 elif embed.get("proxy_url") and embed_url == " " and not self.placeholder_images:
@@ -2070,7 +2071,7 @@ class ChatGenerator:
                         urls.append([pre_embed_len + url_range[0], pre_embed_len + url_range[1], url_range[2], True])
                 if embed_type.startswith("gif") and embed_url.startswith("["):
                     pass
-                elif embed["main_url"] == embed_url and self.trim_embed_url_size:
+                elif main_url == embed_url and self.trim_embed_url_size:
                     embed_url = trim_string(embed_url, self.trim_embed_url_size)
                 embed_marker_ranges.append([len(content), len(content) + len(embed_type) + 9])
                 content += f"[{embed_type} embed]: {embed_url.strip()}"
