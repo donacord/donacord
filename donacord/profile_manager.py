@@ -242,18 +242,21 @@ def save_secret(profiles):
                 "Persist": win32cred.CRED_PERSIST_LOCAL_MACHINE,
             }, 0)
         except pywintypes.error as e:
-            sys.exit(e)
+            logger.error(f"win32cred error: {e}")
 
 
     elif sys.platform == "darwin":
-        subprocess.run([
-            "security", "add-generic-password",
-            "-s", APP_NAME,
-            "-a", "profiles",
-            "-w", profiles,
-            "-U",
-            ], check=True,
-        )
+        try:
+            subprocess.run([
+                "security", "add-generic-password",
+                "-s", APP_NAME,
+                "-a", "profiles",
+                "-w", profiles,
+                "-U",
+                ], check=True,
+            )
+        except subprocess.CalledProcessError as e:
+            logger.error(f"add-generic-password error: {e}")
 
 
 def remove_secret():
