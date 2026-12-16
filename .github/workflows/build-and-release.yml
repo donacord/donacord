@@ -179,6 +179,18 @@ jobs:
           path: .cpython
           key: ${{ steps.python-cache.outputs.cache-primary-key }}
 
+      - name: Delete old Python caches
+        if: inputs.use_cache
+        shell: bash
+        run: |
+          gh cache list --key cpython-linux- --limit 100 --json key --jq '.[].key' | while read -r key; do
+            [ "$key" != "$CURRENT_KEY" ] && gh cache delete "$key"
+          done || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CURRENT_KEY: ${{ steps.python-cache.outputs.cache-primary-key }}
+
       - name: Install uv
         uses: astral-sh/setup-uv@v10.3.0
         with:
@@ -239,6 +251,17 @@ jobs:
           name: dist-linux
           path: ./dist/*.tar.gz
           compression-level: 0
+
+      - name: Delete old Nuitka caches
+        if: inputs.use_cache
+        shell: bash
+        run: |
+          gh cache list --key nuitka-linux- --limit 100 --json key --jq '.[].key' | while read -r key; do
+            gh cache delete "$key"
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
 
       - name: Cancel workflow on failure
         if: failure() && (github.event_name == 'push' || inputs.ref)
@@ -354,6 +377,17 @@ jobs:
           name: dist-windows
           path: ./dist/*.zip
           compression-level: 0
+
+      - name: Delete old Nuitka caches
+        if: inputs.use_cache
+        shell: bash
+        run: |
+          gh cache list --key nuitka-windows- --limit 100 --json key --jq '.[].key' | while read -r key; do
+            gh cache delete "$key"
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
 
       - name: Cancel workflow on failure
         if: failure() && (github.event_name == 'push' || inputs.ref)

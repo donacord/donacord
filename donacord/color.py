@@ -208,7 +208,10 @@ def color_palette_tui(screen, config):
     """Show all available colors and their codes, wait for input, then exit"""
     curses.use_default_colors()
     curses.curs_set(0)
-    curses.init_pair(0, -1, -1)
+    try:
+        curses.init_pair(0, -1, -1)
+    except curses.error:   # errors on windows
+        pass
     corners = None if config["compact"] else config["border_corners"]
     if corners:
         draw_border(screen, corners, 0)

@@ -11,6 +11,7 @@ set -e
 
 REPO_OWNER="sparklost"
 APP_NAME="donacord"
+APP_NAME_CAP="Donacord"
 NIGHTLY_REPO="donacord/donacord-nightly"
 VERSION="1.6.1"
 VALID_NAMES=("donacord" "donacord-micro" "donacord-mini" "donacord-lite" "donacord-medium" "donacord-full" "donacord-gui")
@@ -156,7 +157,7 @@ case "$OS" in
 esac
 [[ -f /etc/NIXOS ]] && IS_NIXOS=true || IS_NIXOS=false
 echo ""
-echo "${GREEN}$APP_NAME installer${NC} by ${PURPLE}sparklost${NC}"
+echo "${GREEN}$APP_NAME_CAP installer${NC} by ${PURPLE}sparklost${NC}"
 echo "Platform: $OS $ARCH"
 
 
@@ -253,23 +254,21 @@ if [[ -z "$ACTION" ]]; then
         [[ "$ACTION" =~ ^[qQ]$ ]] && exit 0
     fi
 else
-    # Only fallback to first found if no path was passed via args
     [[ -z "$INSTALLED_PATH" && ${#FOUND_BINS[@]} -gt 0 ]] && INSTALLED_PATH="${FOUND_BINS[0]}"
 fi
 
 
 # get target binary
 if [[ -n "$INSTALLED_PATH" && "$ACTION" != "2" ]]; then
-    OUTPUT=$("$INSTALLED_PATH" -v 2>/dev/null || true)
+    OUTPUT=$("$INSTALLED_PATH" -v 2>/dev/null | head -n 1 || true)
     INST_VER=$(echo "$OUTPUT" | awk '{print $NF}')
     INST_MODE=$(echo "$OUTPUT" | awk '{$NF=""; print $0}' | xargs)
-    if [[ -n "$LATEST_VERSION" && "$INST_VER" != "$LATEST_VERSION" && -n "$INST_VER" ]]; then
+    if [[ -n "$LATEST_VERSION" && -n "$INST_VER" && "$INST_VER" != "$LATEST_VERSION" ]]; then
         OUTDATED="${YELLOW}[OUTDATED: $INST_VER -> $LATEST_VERSION]${NC}"
     else
         OUTDATED="${GREEN}[${INST_VER:-unknown}]${NC}"
     fi
 fi
-
 
 # handle uninstall
 if [[ "$ACTION" == 3 ]]; then

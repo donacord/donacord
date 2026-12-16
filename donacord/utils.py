@@ -141,9 +141,11 @@ def detect_runtime():
     return "source"
 
 
-def get_build_level(support_image, support_media, support_call):
+def get_build_level(support_image, support_media, support_call, uses_gtkcurses):
     """Get build level based on present dependencies"""
     if support_image is None:
+        import curses
+        uses_gtkcurses = hasattr(curses, "GTKCURSES")
         support_image = importlib.util.find_spec("PIL") is not None
         support_media = support_image and importlib.util.find_spec("av") is not None
         support_call = (
@@ -151,6 +153,8 @@ def get_build_level(support_image, support_media, support_call):
             importlib.util.find_spec("dave") is not None and
             importlib.util.find_spec("nacl") is not None
         )
+    if uses_gtkcurses:
+        return "GUI"
     if support_call or support_media:
         return "FULL" + (" -media" if not support_call else "") + (" -call" if not support_call else "")
     if support_image:
@@ -169,7 +173,7 @@ def get_build_info(cythonized, uses_gtkcurses, support_image, support_media, sup
         build_info.append("cythonized")
     if uses_gtkcurses:
         build_info.append("windowed")
-    build_info.append(f"level={get_build_level(support_image, support_media, support_call)}")
+    build_info.append(f"level={get_build_level(support_image, support_media, support_call, uses_gtkcurses)}")
     if support_media:
         build_info.append("media")
     if support_call:
