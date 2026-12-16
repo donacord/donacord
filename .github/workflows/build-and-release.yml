@@ -582,18 +582,10 @@ jobs:
 
       - name: Extract version from tag/branch
         id: extract_version
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           version=${GITHUB_REF#refs/tags/}
           version=${version#refs/heads/}
-          previous=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // empty' || true)
           echo "version=$version" >> $GITHUB_OUTPUT
-          if [ -n "$previous" ]; then
-            echo "body=**Full Changelog**: https://github.com/$GITHUB_REPOSITORY/compare/$previous...$version" >> $GITHUB_OUTPUT
-          else
-            echo "body=" >> $GITHUB_OUTPUT
-          fi
 
       - name: Generate release attestation
         uses: actions/attest-build-provenance@v4
@@ -608,4 +600,4 @@ jobs:
           draft: true
           prerelease: ${{ contains(steps.extract_version.outputs.version, 'dev') }}
           files: dist/*
-          body: ${{ steps.extract_version.outputs.body }}
+          generate_release_notes: true
