@@ -384,7 +384,6 @@ class Gateway():
                     connection.close()
             if status != 200:
                 sys.exit(f"Failed to get gateway url. Response code: {status}. Exiting...")
-            logger.info(data)
             self.gateway_url = json.loads(data)["url"].rstrip("/")
 
         error = self.connect_ws()

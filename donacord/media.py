@@ -480,7 +480,7 @@ class TerminalMedia():
         self.pil_img_to_term(img)
         while self.run:
             h, w = terminal_utils.get_size()
-            if self.screen_height != h or self.screen_height != w:
+            if self.screen_height != h or self.screen_width != w:
                 self.screen_height, self.screen_width = h, w
                 self.pil_img_to_term(img)
             time.sleep(0.1)
@@ -774,6 +774,9 @@ class TerminalMedia():
         self.ui = True
         self.run = True
         self.playing = True
+        self.ui_line = None
+        self.video_h, self.video_w = None, None
+        self.frame_h, self.frame_w = None, None
 
         terminal_utils.enter_tui()
         input_thread = threading.Thread(target=self.wait_input, daemon=True)

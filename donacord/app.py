@@ -1063,6 +1063,8 @@ class Donacord:
                         member_list_id = perms.compute_member_list_id(permission_overwrites)
                         if member_list_id and member_list_id in guild[1]:
                             self.member_list = guild[1][member_list_id][1]
+                        elif "everyone" in guild[1]:
+                            self.member_list = guild[1]["everyone"][1]
                         else:
                             self.member_list = []
                         break
@@ -3481,7 +3483,8 @@ class Donacord:
             msg_index = self.lines_to_msg(chat_sel)
             if msg_index is None:
                 return
-            peripherals.copy_to_clipboard(self.messages[msg_index]["content"])
+            message_content = self.messages[msg_index].get("original") or self.messages[msg_index]["content"]
+            peripherals.copy_to_clipboard(message_content)
 
         elif cmd_type == 9:   # UPLOAD
             if self.current_channel.get("allow_attach", True):
@@ -9706,6 +9709,9 @@ class Donacord:
                             if member_list_id and member_list_id in guild[1]:
                                 self.member_list = guild[1][member_list_id][1]
                                 last_index = guild[1][member_list_id][0]
+                            elif "everyone" in guild[1]:
+                                self.member_list = guild[1]["everyone"][1]
+                                last_index = guild[1]["everyone"][0]
                             else:
                                 self.member_list = []
                                 last_index = None

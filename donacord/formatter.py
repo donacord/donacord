@@ -2284,7 +2284,7 @@ class ChatGenerator:
                 format_line = self.color_mention_message_grouped[:]
             else:
                 format_line = self.color_mention_message[:]
-            if self.dynamic_name_len:
+            if self.dynamic_name_len and not group:
                 format_line = shift_formats(format_line, self.pre_name_len+1, name_len - self.limit_username)
             format_line += format_multiline_one_line_format(md_format, newline_index+1, 0, quote)
             format_line += format_multiline_one_line(urls, newline_index+1, 0, self.color_mention_chat_url, quote)
@@ -2308,7 +2308,7 @@ class ChatGenerator:
                 format_line = self.color_message_grouped[:]
             else:
                 format_line = self.color_message[:]
-            if self.dynamic_name_len:
+            if self.dynamic_name_len and not group:
                 format_line = shift_formats(format_line, self.pre_name_len+1, name_len - self.limit_username)
             format_line += format_multiline_one_line_format(md_format, newline_index+1, 0, quote)
             format_line += format_multiline_one_line(urls, newline_index+1, 0, self.color_chat_url, quote)

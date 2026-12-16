@@ -100,8 +100,9 @@ Add this to tmux.conf: `set -g default-terminal xterm-256color`
 
 ### RAM usage
 RAM usage greatly depends on multiple factors:
-- Full binary version uses few MB more than lite.
-- Number of servers and channels: each avg server is ~1MB.
+- Base usage is 20-30MB
+- Full version uses few MB more than lite.
+- Number of servers and channels: each avg server is ~0.5MB.
 - If using terminal media player it will permanently increase RAM usage by ~20MB on firs media play.
 - Voice calls will also permanently increase RAM usage by ~5MB on first connected/initialized call (+ ~20MB for media if not already). With few extra MB if using noise suppression with RNNoise.
 

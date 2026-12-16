@@ -266,8 +266,7 @@ def prepare_message(message):
 
     # embeds and attachments
     embeds, new_content = prepare_embeds(message["embeds"], message["content"])
-    if message["content"] and not new_content:
-        message["original"] = message["content"]
+    original = message["content"] if message["content"] and not new_content else None
     message["content"] = new_content
     for attachment in message["attachments"]:
         name = attachment["filename"]
@@ -341,6 +340,8 @@ def prepare_message(message):
         "interaction": interaction,
         "avatar": message["author"]["avatar"],   # removed just before message is added to the chat
     }
+    if original:
+        message_dict["original"] = original
     if poll:
         message_dict["poll"] = poll
     if component_info:
