@@ -12,13 +12,14 @@ import uuid
 
 # default client properties
 CLIENT_BUILD_NUMBER = None   # 607562   # should only affect experimental features availability
-CLIENT_VERSION = "1.0.172"
-USER_AGENT_WEB = "Mozilla/5.0 (%OS; rv:161.0) Gecko/20100101 Firefox/161.0"
-USER_AGENT_DESKTOP = f"Mozilla/5.0 (%OS) AppleWebKit/537.36 (KHTML, like Gecko) discord/{CLIENT_VERSION} Chrome/152.0.7977.169 Electron/44.11.5 Safari/537.36"
+CLIENT_VERSION = "1.0.175"
+ELECTRON_VERSION = "44.12.1"
+USER_AGENT_WEB = "Mozilla/5.0 (%OS; rv:161.0) Gecko/20100101 Firefox/162.0"
+USER_AGENT_DESKTOP = f"Mozilla/5.0 (%OS) AppleWebKit/537.36 (KHTML, like Gecko) discord/{CLIENT_VERSION} Chrome/152.0.7977.169 Electron/{ELECTRON_VERSION} Safari/537.36"
 LINUX_UA_STRING = "X11; Linux x86_64"
 WINDOWS_UA_STRING = "Windows NT %VER; Win64; x64"
 MACOS_UA_STRING = "Machintos; Intel Mac OS X %VER"
-WINDOWS_VER = 10.0
+WINDOWS_VER = 11.0
 MACOS_VER = 15.3
 
 if sys.platform.startswith("android"):
@@ -112,12 +113,13 @@ def get_default_properties(android=False):
         "release_channel": "stable",
         "client_version": CLIENT_VERSION,
         "os_version": os_version,
+        "os_version_is_release": True,
         "os_arch": arch,
         "app_arch": arch,
         "system_locale": system_locale,
         "has_client_mods": False,
         "browser_user_agent": "",
-        "browser_version": "",
+        "browser_version": ELECTRON_VERSION,
         "runtime_environment": "native",
         "client_build_number": CLIENT_BUILD_NUMBER,
         "native_build_number": None,
@@ -148,6 +150,7 @@ def add_for_gateway(data):
     gateway_data.update({
         "client_app_state": "unfocused",
         "is_fast_connect": False,
+        # "gateway_connect_reasons": "AppSkeleton",   # what value is on initial connection ???
     })
     return gateway_data
 

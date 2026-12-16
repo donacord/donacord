@@ -1516,7 +1516,8 @@ if __name__ == "__main__":
     if not os.environ.get("FIRST_RUN"):
         if not args.run:
             commit = print_env_info()
-            set_git_commit(commit)
+            if not args.toggle_windowed:
+                set_git_commit(commit)
         os.environ["FIRST_RUN"] = get_nice_python_version()
     elif os.environ["FIRST_RUN"] != get_nice_python_version() and not args.run:
         fprint(f"Switched to Python {get_nice_python_version()}")

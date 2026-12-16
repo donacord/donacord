@@ -213,6 +213,7 @@ def color_palette_tui(screen, config):
     except curses.error:   # errors on windows
         pass
     corners = None if config["compact"] else config["border_corners"]
+    safe_color_id = sys.platform == "win32" and not hasattr(curses, "GTKCURSES")
     if corners:
         draw_border(screen, corners, 0)
     draw_bg = False
@@ -220,6 +221,8 @@ def color_palette_tui(screen, config):
         for i in range(1, min(curses.COLORS, curses.COLOR_PAIRS-1)):
             if draw_bg:
                 curses.init_pair(i, 232, i)
+            elif safe_color_id:
+                curses.init_pair(i, i, 0)
             else:
                 curses.init_pair(i, i, -1)
         screen.addstr(1, 1, "Press Space to toggle fg/bg, any other key to close")

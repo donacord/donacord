@@ -3,6 +3,7 @@
 # Redistribution of modified versions is not permitted.
 
 import base64
+import ctypes
 import gc
 import logging
 import random
@@ -59,11 +60,41 @@ def zlib_decompress(data):
         return None
 
 
+def load_malloc_trim():
+    """Load glibc malloc_trim"""
+    if not sys.platform.startswith("linux"):
+        return None
+    try:
+        func = ctypes.CDLL("libc.so.6").malloc_trim
+    except (OSError, AttributeError):
+        return None
+    func.argtypes = [ctypes.c_size_t]
+    func.restype = ctypes.c_int
+    return func
+
+
+MALLOC_TRIM = load_malloc_trim()
+
+
+def release_memory():
+    """Collect garbage and return freed heap pages to the OS when possible"""
+    gc.collect()
+    if MALLOC_TRIM:
+        MALLOC_TRIM(0)
+
+
 def reset_inflator():
     """Resets inflator object"""
     global inflator
     del inflator
     inflator = zlib.decompressobj()   # noqa
+
+
+def drain(items):
+    """Yield items in order and drop each from the list after use"""
+    items.reverse()
+    while items:
+        yield items.pop()
 
 
 def extract_activities(raw_activities):
@@ -117,6 +148,7 @@ class Gateway():
         self.proxy = proxy
         self.bot = self.token.startswith("Bot")
         self.run = True
+        self.init = True
         self.stop_event = threading.Event()
         self.wait = False
         self.state = 0
@@ -125,6 +157,7 @@ class Gateway():
         self.sequence = None
         self.resume_gateway_url = ""
         self.session_id = ""
+        self.qos_token = None
         self.clear_ready_vars()
         self.want_member_list = False
         self.want_summaries = True
@@ -781,6 +814,8 @@ class Gateway():
         self.resumable = False
         start_time = time.monotonic()
         while self.run and not self.wait:
+            response = None   # dont keep previous data
+            data = None
             try:
                 ws_opcode, data = self.ws.recv_data()
             except (websocket.WebSocketException, OSError) as e:
@@ -847,6 +882,7 @@ class Gateway():
                     self.consecutive_errors = 0
                     self.resume_gateway_url = data["resume_gateway_url"]
                     self.session_id = data["session_id"]
+                    self.qos_token = data.get("qos_token", None)
                     self.clear_ready_vars()
                     time_log_string = "READY event time profile:\n"
                     if start_time:
@@ -865,7 +901,7 @@ class Gateway():
                         logger.warning("Abnormal READY event received, if its always happening, report this")
                         self.resumable = True
                         break
-                    for guild in data["guilds"]:
+                    for guild in drain(data.pop("guilds")):
                         self.add_guild(guild)
                         if not guild.get("unavailable"):
                             # build list of last messages from each channel
@@ -881,6 +917,7 @@ class Gateway():
                                     "message_id": thread.get("last_message_id", 0),   # really last message id
                                     "channel_id": thread["id"],
                                 })
+                    guild = None
                     time_log_string += f"    guilds - {round((time.monotonic() - ready_time_start) * 1000, 3)} ms\n"
                     ready_time_mid = time.monotonic()
                     # DM channels
@@ -901,7 +938,7 @@ class Gateway():
                     ready_time_mid = time.monotonic()
                     # unread messages and pings
                     last_ids = {msg["channel_id"]: msg["message_id"] for msg in reversed(last_messages)}
-                    for channel in data.get("read_state", {}).get("entries", []):
+                    for channel in drain(data.get("read_state", {}).get("entries", [])):
                         # last_message_id in unread_state is actually last_ACKED_message_id
                         if "last_message_id" not in channel or "mention_count" not in channel:
                             continue
@@ -1014,7 +1051,7 @@ class Gateway():
                     # READY is huge so lets save some memory
                     del (response, data, guild, last_messages, time_log_string)
                     data = None
-                    gc.collect()
+                    release_memory()
 
                 elif optext == "READY_SUPPLEMENTAL":
                     # received right after READY event
@@ -1097,7 +1134,9 @@ class Gateway():
                             self.voice_states[channel_id][user_id] = (username, global_name, nick, state["self_mute"] or state["mute"], state["self_video"])
                     self.dm_activities_changed = True
                     del (guild, self.merged_users)   # this is large so lets save some memory
-                    gc.collect()
+                    response = None
+                    data = None
+                    release_memory()
 
                 elif optext == "MESSAGE_CREATE" and "content" in response["d"]:
                     now = int(time.monotonic())
@@ -2078,6 +2117,8 @@ class Gateway():
 
     def authenticate(self):
         """Authenticate client with discord gateway"""
+        if self.init:
+            self.client_prop["is_fast_connect"] = True
         payload = {
             "op": 2,
             "d": {
@@ -2087,21 +2128,28 @@ class Gateway():
                 "presence": {
                     "activities": [],
                     "status": "online",
-                    "since": None,
+                    "since": 0,
                     "afk": False,
                 },
+                "compress": False,
+                "client_state": {"guild_versions": {}},
             },
         }
+        if self.qos_token:
+            payload["d"]["qos_token"] = self.qos_token
         if self.bot:
             payload["d"].pop("capabilities")
             payload["d"]["intents"] = self.capabilities or DEFAULT_INTENTS
         self.send(payload)
+        if self.init:
+            self.client_prop["is_fast_connect"] = False
+            self.init = False
 
 
     def resume(self):
         """
         Try to resume discord gateway session on url provided by Discord in READY event.
-        Return gateway response code, 9 means resuming has failed
+        Return gateway response code, 9 means session is invalid, -1 means server is unreachable
         """
         if not self.ws:
             return 9
@@ -2111,8 +2159,9 @@ class Gateway():
         self.ws = websocket.WebSocket()
         error = self.connect_ws(resume=True)
         if error:
-            logger.info("Failed to resume connection")
-            return 9
+            if not self.wait:   # dont spam log while waiting for network
+                logger.info("Failed to resume connection")
+            return -1
         zlib_decompress(self.ws.recv())
         payload = {"op": 6, "d": {"token": self.token, "session_id": self.session_id, "seq": self.sequence}}
         self.send(payload)
@@ -2133,9 +2182,13 @@ class Gateway():
         try:
             code = None
             if self.resumable:
-                self.resumable = False
                 code = self.resume()
-            if code == 9 or code is None:
+                if code == -1 and not self.wait:
+                    threading.Thread(target=self.wait_online, daemon=True, args=()).start()
+                    return
+                if code != -1:
+                    self.resumable = False
+            if code in (9, None, -1):
                 logger.debug("Restarting connection")
                 if self.ws:
                     self.ws.close(timeout=0)   # this will stop receiver

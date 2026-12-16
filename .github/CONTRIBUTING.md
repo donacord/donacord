@@ -145,8 +145,9 @@ print(json.dumps(decoded, indent=2))
 - even wrote my own murmurhash3 function in python, just to avoid another dependency
 - donacord has multiple "levels", you pick what you need, lower levels lack features but have smaller binaries and can run on weird systems, higher levels have features that some users dont need and may use more RAM
 - python is stripped of unused modules then compiled with preferably clang and custom compiler args selected for maximum performance and smallest binary size (with PGO enabled)
-- some C libraries are also built with same compiler and configuration (numpy, pycryptodome, pynacl, rnnoise, libopus)
-- binary is built with nuitka which converts python to C (a lot of C) then compiles it, preferably with clang, and its getting better
+- Some C libraries are also built with same compiler and configuration (numpy without openblas, pycryptodome, pynacl, rnnoise, libopus)
+- Some heavy bundled shared libraries are built with same compiler and configuration, and with some features disabled to reduce size (x265, libxcb)
+- Binary is built with nuitka which converts python to C (a lot of C) then compiles it, preferably with clang, and its getting better
 
 
 
