@@ -26,8 +26,11 @@ def install_extension(url, cli=False, prefer_tag=None, update=False, proxy=None)
     if ":" not in url and "@" not in url and len(url.split("/")) == 2:
         url = "https://github.com/" + url
     ext_dir = os.path.expanduser(os.path.join(peripherals.config_path, "Extensions"))
-    ext_name = url.strip("/").split("/")[-1]
-    ext_owner = url.strip("/").split("/")[-2]
+    try:
+        ext_name = url.strip("/").split("/")[-1]
+        ext_owner = url.strip("/").split("/")[-2]
+    except IndexError:
+        return 3, "Extension url/repo is invalid"
     ext_path = os.path.join(ext_dir, ext_name)
     if not os.path.exists(ext_dir):
         os.makedirs(os.path.expanduser(ext_dir), exist_ok=True)

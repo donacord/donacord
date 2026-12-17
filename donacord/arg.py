@@ -91,7 +91,7 @@ def parser(app_name, version, default_config_path, log_path, level):
         "--install-extension",
         type=str,
         action="store",
-        help="git url to extension to install (or just owner/repo for github)",
+        help="extension git url to install, or owner/repo for github, or 'update' to update all",
     )
     parser.add_argument(
         "-p",

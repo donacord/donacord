@@ -161,6 +161,11 @@ def main(args):
         sys.exit(0)
     elif args.install_extension:
         from donacord import git
+        if args.install_extension.lower() == "update":
+            from donacord import extension_manager
+            num = extension_manager.update_all(config_data)
+            print(f"Updated {num} extensions")
+            sys.exit(0)
         _, text = git.install_extension(args.install_extension, cli=True)
         print(text)
         sys.exit(0)

@@ -119,6 +119,17 @@ def install(config, row):
         return f"Failed: {e}"
 
 
+def update_all(config):
+    """Check for updates, update all extensions, return number of updated extensions"""
+    check_updates(config, True)
+    updated = 0
+    for row in get_rows([]):
+        if row["installed"] and row["outdated"]:
+            install(config, row)
+            updated += 1
+    return updated
+
+
 def uninstall(row):
     """Delete extension folder"""
     ext_dir = os.path.dirname(os.path.abspath(row["path"]))

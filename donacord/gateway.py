@@ -730,8 +730,8 @@ class Gateway():
             self.dms.append(new_dm)
 
 
-    def update_thread_member(self, data):
-        """Update this member in all member lists for this server"""
+    def update_guild_member(self, data):
+        """Update this member presence in all thread member lists for this server"""
         guild_id = data["guild_id"]
         for guild in self.activities:
             if guild[0] == guild_id and guild[1]:
@@ -740,12 +740,10 @@ class Gateway():
             return
         ready_member = None
         user_id = data["user"]["id"]
-        status_changed = None
-
         for channel_id, channel in guild[1].items():
             if not isinstance(channel_id, str):   # taking only threads
                 continue
-            for num, member_ch in enumerate(channel[1]):
+            for member_ch in channel[1]:
                 if member_ch.get("id") == user_id:
                     break
             else:
@@ -757,23 +755,7 @@ class Gateway():
                     "custom_status": custom_status,
                     "activities": activities,
                 }
-
-            if status_changed is None:
-                status_changed = (channel[1][num].get("status") == "offline") != (data["status"] == "offline")
-            channel[1][num].update(ready_member)
-            if status_changed:
-                online = [u for u in channel[1] if u.get("status") in ("online", "idle", "dnd")]
-                offline = [u for u in channel[1] if u.get("status") == "offline"]
-                members = []
-                if online:
-                    online.sort(key=lambda x: x.get("global_name") or x["username"])
-                    members.append({"group": "online", "count": len(online)})
-                    members.extend(online)
-                if offline:
-                    offline.sort(key=lambda x: x.get("global_name") or x["username"])
-                    members.append({"group": "offline", "count": len(offline)})
-                    members.extend(offline)
-                channel[1][:] = members
+            member_ch.update(ready_member)
 
 
     def set_my_user_data(self, data):
@@ -1339,11 +1321,21 @@ class Gateway():
                     else:
                         self.activities.append([guild_id, {}, member_count, online_count])   # [guild_id, member_lists]
                         guild_index = -1
+                    first_index = None   # lowest changed index in this batch
                     for memlist in data["ops"]:
-                        # keeping only necessary data to reduce ram usage
                         if memlist["op"] == "SYNC":
                             if memlist["range"][0] != 0:   # keeping only first chunk (first 99)
                                 continue
+                            op_index = 0
+                        else:
+                            op_index = memlist.get("index")
+                            if op_index is None:
+                                continue
+                            op_index = int(op_index)
+                        if first_index is None or op_index < first_index:
+                            first_index = op_index
+                        # keeping only necessary data to reduce ram usage
+                        if memlist["op"] == "SYNC":
                             members_sync = []
                             for item in memlist["items"]:
                                 if "group" in item:
@@ -1362,26 +1354,24 @@ class Gateway():
                                         "activities": activities,
                                     })
                             self.activities[guild_index][1][list_id] = [0, members_sync]
-                            self.activities_changed.append(guild_id)
                         elif memlist["op"] == "DELETE":
                             try:
-                                del self.activities[guild_index][1][list_id][1][memlist["index"]]
+                                del self.activities[guild_index][1][list_id][1][op_index]
                             except (IndexError, NameError, KeyError):
                                 pass
                         elif memlist["op"] in ("UPDATE", "INSERT"):
                             try:
                                 if list_id not in self.activities[guild_index][1]:
-                                    self.activities[guild_index][1][list_id] = [0, []]   # [last_index, members]
+                                    self.activities[guild_index][1][list_id] = [0, []]   # [first_changed_index, members]
+                                members_list = self.activities[guild_index][1][list_id][1]
                                 if "group" in memlist["item"]:
                                     group_item = {"group": memlist["item"]["group"]["id"], "count": 0}
-                                    members_list = self.activities[guild_index][1][list_id][1]
-                                    if memlist["op"] == "UPDATE" and memlist["index"] < len(members_list):
-                                        members_list[memlist["index"]] = group_item
+                                    if memlist["op"] == "UPDATE" and op_index < len(members_list):
+                                        members_list[op_index] = group_item
                                     else:   # INSERT
-                                        members_list.insert(memlist["index"], group_item)
+                                        members_list.insert(op_index, group_item)
                                         if len(members_list) > 100:
                                             members_list.pop(-1)
-                                    self.activities[guild_index][1][list_id][0] = int(memlist["index"])
                                     continue
                                 member_data = memlist["item"]["member"]
                                 custom_status, activities = extract_activities(member_data["presence"]["activities"])
@@ -1398,21 +1388,22 @@ class Gateway():
                                 }
                                 if memlist["op"] == "UPDATE":
                                     try:
-                                        if self.activities[guild_index][1][list_id][1][memlist["index"]].get("id") == member_id:
-                                            self.activities[guild_index][1][list_id][1][memlist["index"]].update(ready_data)
+                                        if members_list[op_index].get("id") == member_id:
+                                            members_list[op_index].update(ready_data)
                                         else:   # failsafe
-                                            for num, member in enumerate(self.activities[guild_index][1][list_id][1]):
+                                            for num, member in enumerate(members_list):
                                                 if member.get("id") == member_id:
-                                                    self.activities[guild_index][1][list_id][1][num].update(ready_data)
+                                                    members_list[num].update(ready_data)
                                     except IndexError:
                                         pass
                                 else:   # INSERT
-                                    self.activities[guild_index][1][list_id][1].insert(memlist["index"], ready_data)
-                                    if len(self.activities[guild_index][1][list_id][1]) > 100:   # lets have some limits
-                                        self.activities[guild_index][1][list_id][1].pop(-1)
-                                self.activities[guild_index][1][list_id][0] = int(memlist["index"])
+                                    members_list.insert(op_index, ready_data)
+                                    if len(members_list) > 100:   # lets have some limits
+                                        members_list.pop(-1)
                             except (IndexError, KeyError):
                                 pass
+                    if first_index is not None and list_id in self.activities[guild_index][1]:
+                        self.activities[guild_index][1][list_id][0] = first_index
                     # reset counts
                     counts = {g["id"]: g["count"] for g in data.get("groups", [])}
                     for item in self.activities[guild_index][1].get(list_id, [0, []])[1]:
@@ -1464,7 +1455,7 @@ class Gateway():
                     user_id = data["user"]["id"]
                     custom_status = None
                     if self.want_member_list and data.get("guild_id"):
-                        self.update_thread_member(data)
+                        self.update_guild_member(data)
                     activities = []
                     for activity in data.get("activities", []):
                         if activity["type"] == 4:

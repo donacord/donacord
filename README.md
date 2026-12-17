@@ -14,11 +14,11 @@
 </div>
 
 Donacord is a third-party feature rich Discord client, running entirely in terminal (or in its own GTK3 window).  
-Built with Python and ncurses, Donacord delivers a lightweight yet powerful experience without compromising on performance ([Python performance misconceptions](docs/faq.md#note-on-python-performance-misconceptions)).
-Beyond its built-in features, Donacord provides a powerful extension API, allowing users to extend its functionality and even create real Discord bots.
+Built with Python and ncurses, Donacord delivers a lightweight yet powerful experience without compromising on performance ([Python performance misconceptions](docs/faq.md#note-on-python-performance-misconceptions)).  
+Beyond its built-in features, Donacord provides a powerful extension API, allowing users to extend its functionality and even create real Discord bots.  
 [More screenshots](https://github.com/sparklost/donacord/blob/main/.github/screenshots.md). [Nightly releases](https://github.com/donacord/donacord-nightly/releases).  
 Official donacord will always stay **purely human project**.  
-Donacord is source-available licensed, and thus not open source, more details [here](docs/faq.md#source-available-license).
+Donacord is source-available licensed, and thus not open source, more details [here](docs/faq.md#source-available-license).  
 
 
 ## Features

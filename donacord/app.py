@@ -7126,8 +7126,8 @@ class Donacord:
         """Generate member list and update it in TUI"""
         if self.tui.member_list_width == 2:
             return
-        if last_index is not None and self.screen and not self.tui.mlist_index-1 < last_index < self.tui.mlist_index-1 + self.screen.getmaxyx()[0]:
-            return   # dont regenerate for changes that are not visible
+        if last_index is not None and self.screen and last_index > self.tui.mlist_index - 1 + self.screen.getmaxyx()[0]:
+            return   # changes below visible area dont affect it
         member_list, member_list_format = formatter.generate_member_list(
             self.member_list,
             self.current_roles,
