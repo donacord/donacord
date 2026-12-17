@@ -32,8 +32,11 @@ from donacord.portal import SCREENCAST_IFACE, Portal
 try:
     import warnings   # noqa
     import soundcard
-    from soundcard.mediafoundation import SoundcardRuntimeWarning
-    warnings.filterwarnings("ignore", category=SoundcardRuntimeWarning)
+    warning_class = getattr(soundcard, "SoundcardRuntimeWarning", None)
+    if warning_class:
+        warnings.filterwarnings("ignore", category=warning_class)
+    else:
+        warnings.filterwarnings("ignore", message=".*discontinuity.*")
 except (AssertionError, RuntimeError):
     soundcard = False
 
