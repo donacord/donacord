@@ -1310,6 +1310,7 @@ def build_with_nuitka(level, onedir, clang, mingw, compile_deps, print_cmd=False
             ]
         hidden_imports += [
             "winrt.windows.foundation",
+            "winrt.windows.foundation.collections",
             "winrt.windows.ui.notifications",
             "winrt.windows.data.xml.dom",
             "win32timezone",

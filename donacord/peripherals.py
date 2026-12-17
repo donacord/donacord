@@ -626,7 +626,7 @@ def play_audio(path):
         data, samplerate = soundfile.read(path, dtype="float32")
     except Exception as e:
         logger.error(f"Error loading sound file: {e}")
-    if not data:
+    if data.size == 0:
         return
     soundcard = import_soundcard()
     if soundcard:
