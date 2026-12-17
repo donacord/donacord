@@ -268,7 +268,7 @@ class Discord():
         if not self.proxy:
             return http.client.HTTPSConnection(host, port, timeout=timeout, context=ssl_context)
         try:
-            if self.proxy.startswith("http://") or self.proxy.startswith("http://"):
+            if self.proxy.startswith("http://") or self.proxy.startswith("https://"):
                 proxy = urllib.parse.urlsplit(self.proxy)
                 if self.proxy.startswith("http://"):
                     connection = http.client.HTTPConnection(proxy.hostname, proxy.port, timeout=timeout, context=ssl_context)
@@ -1879,7 +1879,7 @@ class Discord():
             "Sec-Fetch-Site": "cross-site",
             "User-Agent": self.user_agent,
         }
-        response, connection = self.download_cdn(self.cdn_host, self.cdn_port, url, header, keepalive)
+        response, connection, data = self.download_cdn(self.cdn_host, self.cdn_port, url, header, keepalive)
         if not response:
             if retry:
                 time.sleep(RETRY_DELAY)
@@ -1889,7 +1889,7 @@ class Discord():
         if response.status == 200:
             try:
                 with open(destination, "wb") as f:
-                    f.write(response.read())
+                    f.write(data)
             except Exception:
                 if os.path.exists(destination):
                     os.remove(destination)
@@ -1903,7 +1903,7 @@ class Discord():
                 time.sleep(RETRY_DELAY)
                 return self.get_pfp(user_id, avatar_id, size, img_type, save_path, keepalive, False)
             return destination
-        log_api_error(safe_read(response), response.status, "get_pfp")
+        log_api_error(data, response.status, "get_pfp")
         if not keepalive:
             connection.close()
         return False
@@ -1927,7 +1927,7 @@ class Discord():
             "User-Agent": self.user_agent,
         }
 
-        response, connection = self.download_cdn(self.cdn_host, self.cdn_port, url, header, keepalive)
+        response, connection, data = self.download_cdn(self.cdn_host, self.cdn_port, url, header, keepalive)
         if not response:
             if retry:
                 time.sleep(RETRY_DELAY)
@@ -1937,7 +1937,7 @@ class Discord():
         if response.status == 200:
             try:
                 with open(destination, "wb") as f:
-                    f.write(response.read())
+                    f.write(data)
             except Exception:
                 if os.path.exists(destination):
                     os.remove(destination)
@@ -1951,7 +1951,7 @@ class Discord():
                 time.sleep(RETRY_DELAY)
                 return self.get_emoji(emoji_id, size, img_type, cache, keepalive, False)
             return destination
-        log_api_error(safe_read(response), response.status, "get_emoji")
+        log_api_error(data, response.status, "get_emoji")
         if not keepalive:
             connection.close()
         return False
@@ -1972,7 +1972,7 @@ class Discord():
             file_name = os.path.basename(url_object.path)
 
         target = url_object.path + (f"?{url_object.query}" if url_object.query else "")
-        response, connection = self.download_cdn(url_object.hostname, url_object.port or 443, target, self.header, keepalive, timeout=10)
+        response, connection, data = self.download_cdn(url_object.hostname, url_object.port or 443, target, self.header, keepalive, timeout=10)
         if not response:
             if retry:
                 time.sleep(RETRY_DELAY)
@@ -1986,7 +1986,7 @@ class Discord():
                 destination = destination + "." + extension
             try:
                 with open(destination, mode="wb") as file:
-                    file.write(response.read())
+                    file.write(data)
             except Exception:   # failsafe
                 if os.path.exists(destination):
                     os.remove(destination)
@@ -2000,24 +2000,28 @@ class Discord():
                 time.sleep(RETRY_DELAY)
                 return self.get_file(url, save_path, file_name, cache, keepalive, False)
             return destination
-        log_api_error(safe_read(response), response.status, "get_file")
+        log_api_error(data, response.status, "get_file")
         if not keepalive:
             connection.close()
         return None
 
 
     def download_cdn(self, host, port, path, header, keepalive, timeout=CONNECTION_TIMEOUT):
-        """Perform GET on cdn host, returns response and connection (connection is None for keepalive)"""
+        """Perform GET on cdn host, returns response, connection (None for keepalive) and body"""
         if keepalive:
-            return self.request_cdn_keepalive("GET", host, port, path, headers=header, timeout=timeout), None
-        connection = self.get_connection(host, port, timeout=timeout)
+            response, data = self.request_cdn_keepalive("GET", host, port, path, headers=header, timeout=timeout)
+            return response, None, data
+        connection = None
         try:
+            connection = self.get_connection(host, port, timeout=timeout)
             connection.request("GET", path, None, header)
-            return connection.getresponse(), connection
-        except (BrokenPipeError, ConnectionResetError, http.client.RemoteDisconnected, socket.gaierror, TimeoutError):
-            connection.close()
-            logger.error("download_cdn error: {e}")
-            return None, None
+            response = connection.getresponse()
+            return response, connection, response.read()
+        except (BrokenPipeError, ConnectionResetError, http.client.RemoteDisconnected, socket.gaierror, TimeoutError) as e:
+            if connection:
+                connection.close()
+            logger.error(f"download_cdn error: {e}")
+            return None, None, None
 
 
     def request_cdn_keepalive(self, method, host, port, path, body=None, headers=None, timeout=CONNECTION_TIMEOUT):
@@ -2036,7 +2040,8 @@ class Discord():
             try:
                 try:
                     self.cdn_connection.request(method, path, body, headers)
-                    return self.cdn_connection.getresponse()
+                    response = self.cdn_connection.getresponse()
+                    return response, response.read()
                 except (BrokenPipeError, ConnectionResetError, http.client.RemoteDisconnected, TimeoutError):
                     # server closed keepalive
                     try:
@@ -2045,7 +2050,8 @@ class Discord():
                         pass
                     self.cdn_connection = self.get_connection(host, port)
                     self.cdn_connection.request(method, path, body, headers)
-                    return self.cdn_connection.getresponse()
+                    response = self.cdn_connection.getresponse()
+                    return response, response.read()
             except Exception as e:   # connection is probably unusable so remove it
                 try:
                     self.cdn_connection.close()
@@ -2053,7 +2059,7 @@ class Discord():
                     pass
                 self.cdn_connection = None
                 logger.error("get_file " + f"Network error: {e}")
-                return None
+                return None, None
 
 
 

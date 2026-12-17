@@ -8700,6 +8700,7 @@ class Donacord:
             self.most_recent_incoming_call = False
         if channel_id in self.incoming_calls:
             self.incoming_calls.remove(channel_id)
+        threading.Thread(target=peripherals.play_audio, daemon=True, args=(self.config["custom_sound_join_call"], )).start()
         self.update_call_extra_line()
 
         self.stop_ringing()
@@ -8781,6 +8782,7 @@ class Donacord:
         self.stop_ringing()
         if self.ptt:
             self.ptt.stop()
+        threading.Thread(target=peripherals.play_audio, daemon=True, args=(self.config["custom_sound_leave_call"], )).start()
 
         # wait for host response then terminate voice gateway
         time.sleep(0.5)
