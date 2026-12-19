@@ -123,17 +123,20 @@ def get_user_processes_diff_windows():
             continue
         proc_cache[pid] = [None, True]
 
-        # skip system processes
-        username = p.username()
-        if username is None:
-            continue
+        try:
+            # skip system processes
+            username = p.username()
+            if username is None:
+                continue
 
-        # keep only current user
-        if username.split("\\")[-1] != current_username:
-            continue
+            # keep only current user
+            if username.split("\\")[-1] != current_username:
+                continue
 
-        # get cmdline
-        cmdline = p.cmdline()
+            # get cmdline
+            cmdline = p.cmdline()
+        except (psutil.AccessDenied, psutil.NoSuchProcess, psutil.ZombieProcess):
+            continue
         if not cmdline:
             continue
         cmdline = cmdline[0]
