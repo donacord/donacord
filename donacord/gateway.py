@@ -6,6 +6,7 @@ import base64
 import ctypes
 import gc
 import logging
+import os
 import random
 import socket
 import ssl
@@ -41,7 +42,7 @@ LIMIT_MENTION_CACHE = 30
 VOICE_FLAGS = 3   # CLIPS_ENABLED and ALLOW_VOICE_RECORDING
 DEFAULT_CAPABILITIES = 30717
 DEFAULT_INTENTS = 50364033
-QOS_HEARTBEAT = True
+QOS_HEARTBEAT = os.environ.get("DONACORD_QOS")
 QOS_PAYLOAD = {"ver": 26, "active": True, "reason": "foregrounded"}
 ZLIB_SUFFIX = b"\x00\x00\xff\xff"
 inflator = None

@@ -12,6 +12,7 @@
 ### To further decrease probability of getting banned
 Donacord does its best to avoid causing any suspicious activity, so using it as-is is pretty much enough.
 - Do not use donacord to perform any out-of-ordinary actions (i.e. self-bots). Third party clients can sometimes trip anti-spam heuristic algorithm for catching self-bots.
+- Having violation history, server filter triggers, being recently blocked recent spam-like or any suspicious activity, may trigger discord measures (logout, password reset, adding violation, flagged as spammer...) when connecting with thord party client or sending message.
 - Do not use donacord at the same time with the client from which you copied token from, it might be suspicious to have 2 clients using same token at the same time.
 - Do not use same token across different third party clients.
 - Do not use `--token` flag, donacord automatically refreshes token stored with profile manager, so there is no need to update it manually.
@@ -20,6 +21,7 @@ Donacord does its best to avoid causing any suspicious activity, so using it as-
 - Do not use public proxy, like VPN or especially TOR.
 - Try to not send messages that will be blocked by filter rules in servers.
 - Try to not get blocked by someone.
+- Try setting `DONACORD_QOS=1` environment variable, but dont expecting much difference.
 
 ### What if you get banned?
 You can write to Discord Support team: https://dis.gd/request.
