@@ -106,6 +106,7 @@ class Donacord:
             self.profiles["selected"] = profiles[0]["name"]
             self.last_run = profiles[0]["time"]
             self.custom_host = profile.get("host")
+        self.bot = self.token.startswith("Bot")
 
         # load often used values from config
         self.enable_rpc = config["rpc"]
@@ -248,6 +249,10 @@ class Donacord:
         client_prop = client_properties.encode_properties(client_prop)
         if not config["send_x_super_properties"]:
             client_prop = None
+        if self.bot and not self.custom_host:
+            client_prop = None
+            client_prop_gateway = None
+            self.user_agent = f"DiscordBot (https://github.com/sparklost/donacord, {peripherals.VERSION})"
         logger.debug(f"User-Agent: {self.user_agent}")
         self.chat = []
         self.chat.insert(0, f"Connecting to {self.custom_host or "Discord"}")
@@ -277,6 +282,7 @@ class Donacord:
             self.user_agent,
             proxy=self.config["proxy"],
             capablities=config["capabilities"],
+            qos_token=self.state.get("qos_token"),
         )
         # this takes some time, so let other things init in parallel
         threading.Thread(target=self.gateway.connect, daemon=True).start()
@@ -9183,6 +9189,10 @@ class Donacord:
             del sys.modules["donacord.profile_manager"]   # save resources
             del profile_manager
         del new_token
+
+        if self.gateway.qos_token and self.gateway.qos_token != self.state.get("qos_token"):
+            self.state["qos_token"] = self.gateway.qos_token
+            utils.save_json(self.state, f"state_{self.profiles["selected"]}.json")
 
         # download proto if its not in gateway
         if "status" not in self.discord_settings:

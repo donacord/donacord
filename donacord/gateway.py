@@ -118,10 +118,27 @@ def extract_activities(raw_activities):
     return custom_status, activities
 
 
+def build_qos_token(derived_b64):
+    """Build qos token from derived data"""
+    if not derived_b64:
+        return None
+    derived = base64.b64decode(derived_b64)
+    raw = bytearray()
+    raw.extend(b"\x0a\x02\x08\x01")  # {is_active = True}
+    raw.extend(b"\x12")  # tag
+    length = len(derived)
+    while length > 0x7F:
+        raw.append((length & 0x7F) | 0x80)
+        length >>= 7
+    raw.append(length)
+    raw.extend(derived)
+    return base64.b64encode(raw).decode()
+
+
 class Gateway():
     """Methods for fetching and sending data to Discord gateway through websocket"""
 
-    def __init__(self, token, api, gateway, client_prop, user_agent, proxy=None, capablities=None):
+    def __init__(self, token, api, gateway, client_prop, user_agent, proxy=None, capablities=None, qos_token=None):
         # gateway is a (hostname, port, tls) tuple from discord.get_hosts()
         self.hostname, self.port, self.tls = api
         self.gateway_host = gateway
@@ -157,7 +174,7 @@ class Gateway():
         self.sequence = None
         self.resume_gateway_url = ""
         self.session_id = ""
-        self.qos_token = None
+        self.qos_token = qos_token
         self.clear_ready_vars()
         self.want_member_list = False
         self.want_summaries = True
@@ -863,7 +880,8 @@ class Gateway():
                     self.consecutive_errors = 0
                     self.resume_gateway_url = data["resume_gateway_url"]
                     self.session_id = data["session_id"]
-                    self.qos_token = data.get("qos_token", None)
+                    if QOS_HEARTBEAT:
+                        self.qos_token = build_qos_token(data.get("qos_token", None))
                     self.clear_ready_vars()
                     time_log_string = "READY event time profile:\n"
                     if start_time:

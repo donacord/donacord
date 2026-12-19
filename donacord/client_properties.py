@@ -120,7 +120,9 @@ def get_default_properties(android=False):
         "has_client_mods": False,
         "browser_user_agent": "",
         "browser_version": ELECTRON_VERSION,
+        # "distro": None,
         "runtime_environment": "native",
+        # "display_server": "unknown",
         "client_build_number": CLIENT_BUILD_NUMBER,
         "native_build_number": None,
         "client_event_source": None,
@@ -149,8 +151,9 @@ def add_for_gateway(data):
     gateway_data = data.copy()
     gateway_data.update({
         "client_app_state": "unfocused",
-        "is_fast_connect": False,
+        "is_fast_connect": False,   # edited in gateway.py
         # "gateway_connect_reasons": "AppSkeleton",   # what value is on initial connection ???
+        # "installation_id": None,
     })
     return gateway_data
 
