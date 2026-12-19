@@ -2243,7 +2243,6 @@ class Gateway():
         if activities:
             for activity in activities:
                 all_activities.append(activity)
-
         payload = {
             "op": 3,
             "d": {

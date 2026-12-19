@@ -90,7 +90,7 @@ SELECT_LOGIN_TEXT = (
     FULL_HINT,
 )
 LOGIN_OPTIONS = (
-    "Paste token (safest)",
+    "Paste token",
     "Email/phone number and password",
     "Scan QR code",
 )

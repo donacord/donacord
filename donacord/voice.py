@@ -52,6 +52,7 @@ SILENCE_BUFFER = 5
 MAX_SILENCE = 10
 MAX_LATENCY_FRAMES = 5
 TRANSMITTER_QUEUE_TIMEOUT = 0.06
+SPEAKING_TIMEOUT = 0.3
 MIXER_BUFFER = 3
 RTCP_SR_SEND_DELAY = 5
 RTCP_RR_SEND_DELAY = 1
@@ -289,6 +290,7 @@ class Gateway():
                 self.udp,
                 self.secret_key,
                 self.selected_mode,
+                self.call_buffer,
                 self.volume_input,
                 self.volume_output,
                 custom_mic=(self.custom_mic if self.enable_input and not self.stream else "OFF"),
@@ -551,11 +553,7 @@ class Gateway():
 
             elif opcode == 5:   # SPEAKING
                 data = response["d"]
-                self.call_buffer.append({
-                    "op": "USER_SPEAKING",
-                    "user_id": data["user_id"],
-                    "speaking": bool(data["user_id"]),
-                })
+                # this is sent only first time user speaks
                 if "ssrc" in data:
                     if self.call_handler:
                         self.call_handler.add_ssrc_mapping(int(data["ssrc"]), int(data["user_id"]))
@@ -884,20 +882,22 @@ class Gateway():
 class CallHandler:
     """Call audio and video receiver, transmitter, player and recorder"""
 
-    def __init__(self, gateway, my_id, my_ssrc, udp, secret_key, encryption_mode, volume_input, volume_output, custom_mic=None, silence=-30, opus_mode="voip", fast_mixer=False, denoise=True, mpv="mpv", x264_bitrate=1600, x264_preset="veryfast", dbus=None):
+    def __init__(self, gateway, my_id, my_ssrc, udp, secret_key, enc_mode, call_buffer, volume_input, volume_output, custom_mic=None, silence=-30, opus_mode="voip", fast_mixer=False, denoise=True, mpv="mpv", x264_bitrate=1600, x264_preset="veryfast", dbus=None):
         self.gateway = gateway
         self.my_id = my_id
         self.my_ssrc = my_ssrc
         self.udp = udp
 
         self.secret_key = bytes(secret_key)
-        self.mode = encryption_mode
+        self.mode = enc_mode
         self.dave_session = gateway.dave_session
         self.ssrc_to_decryptor = {}
         self.ssrc_to_userid = {}
         self.user_to_volume = {}
         self.ssrc_to_gain = {}
         self.encryptor = dave.Encryptor()
+        self.call_buffer = call_buffer   # here will be put user_speaking events
+        self.speaking = {}
 
         self.audio_queue_out = {}
         self.audio_queue_out_lock = threading.Lock()
@@ -1115,6 +1115,15 @@ class CallHandler:
     def receiver_loop(self):
         """Receive data, unpack, transport decrypt, DAVE decrypt, opus decode, and put it to queue; send video to handle_video_packet"""
         while self.run:
+            # stopped speaking
+            now = time.monotonic()
+            for ssrc, last in list(self.speaking.items()):
+                if now - last > SPEAKING_TIMEOUT:
+                    del self.speaking[ssrc]
+                    user_id = self.ssrc_to_userid.get(ssrc)
+                    if user_id:
+                        self.call_buffer.append({"op": "USER_SPEAKING", "user_id": str(user_id), "speaking": False})
+
             # receive
             try:
                 data = self.udp.recv(4096)
@@ -1205,6 +1214,13 @@ class CallHandler:
                     continue
                 payload = decrypted
 
+            # speaking start
+            if ssrc not in self.speaking:
+                user_id = self.ssrc_to_userid.get(ssrc)
+                if user_id:
+                    self.call_buffer.append({"op": "USER_SPEAKING", "user_id": str(user_id), "speaking": True})
+            self.speaking[ssrc] = time.monotonic()
+
             # opus
             try:
                 opus_decoder = self.ssrc_to_opus_decoder.get(ssrc)
@@ -1255,6 +1271,7 @@ class CallHandler:
                     if is_speaking:
                         is_speaking = False
                         self.gateway.send_speaking(False)
+                        self.call_buffer.append({"op": "USER_SPEAKING", "user_id": None, "speaking": False})
                     skipped_samples += 960
                     continue   # drop packet to save bandwidth
                 silence_counter += 1
@@ -1265,6 +1282,7 @@ class CallHandler:
                 if not is_speaking:
                     is_speaking = True
                     self.gateway.send_speaking(True)
+                    self.call_buffer.append({"op": "USER_SPEAKING", "user_id": None, "speaking": True})
                 if skipped_samples > 0:   # catch up rtp timeline
                     self.rtp_timestamp += skipped_samples
                     skipped_samples = 0
@@ -1326,6 +1344,7 @@ class CallHandler:
         self.gateway.disconnect()
         if is_speaking:
             self.gateway.send_speaking(False)
+            self.call_buffer.append({"op": "USER_SPEAKING", "user_id": None, "speaking": False})
 
 
     def rtcp_sender_report_loop(self):

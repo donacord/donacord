@@ -3156,7 +3156,7 @@ def generate_extra_line_call(call_participants, volume_in, volume_out, videos, r
     return shortened_str + right_text, line_format
 
 
-def generate_extra_window_call(call_participants, user_volumes, videos, volume_in, volume_out, my_name, colors, max_len):
+def generate_extra_window_call(call_participants, user_volumes, videos, volume_in, volume_out, me_speaking, my_name, colors, max_len):
     """Generate extra windows title and body as a list of voice call participants and their states"""
     title_line = "Voice call participants:"
     color_low = colors[8]
@@ -3166,12 +3166,17 @@ def generate_extra_window_call(call_participants, user_volumes, videos, volume_i
     me_muted = not volume_in
     status_text = "muted" if me_muted else "unmuted"
     me_text = (f"{my_name} - {status_text} (I:{(str(volume_in) + "%").center(4)} O:{(str(volume_out) + "%").center(4)})")
-    body.append(me_text)
-    body_format.append([
+    me_format = [
         (color_standout, None, 0, len(my_name)),
         (color_low, 1 if me_muted else None, len(my_name) + 3, len(my_name) + 3 + len(status_text)),
         (color_low, None, len(my_name) + 3 + len(status_text) + 1, len(me_text)),
-    ])
+    ]
+    if me_speaking:
+        speaking_start = len(me_text) + 3
+        me_text += " - speaking"
+        me_format.append((color_standout, None, speaking_start, len(me_text)))
+    body.append(me_text)
+    body_format.append(me_format)
     for participant in call_participants:
         user_id = participant["user_id"]
         name = participant["name"] if participant["name"] else "Unknown"

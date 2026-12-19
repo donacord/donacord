@@ -777,6 +777,7 @@ class Donacord:
         self.voice_gateway = None
         self.in_call = None
         self.call_participants = []
+        self.me_speaking = False
         self.voice_call_list_open = False
         self.ringer = None
         if not online:
@@ -6052,6 +6053,7 @@ class Donacord:
             self.voice_gateway.get_video_users(),
             self.state["volume_in"],
             self.state["volume_out"],
+            self.me_speaking,
             self.my_user_data["nick"] or self.my_user_data["global_name"] or self.my_user_data["username"],
             self.colors,
             self.tui.get_dimensions()[2][1],
@@ -8471,10 +8473,18 @@ class Donacord:
     def process_call_voice_gateway_events(self, event):
         """Process events from voice gateway"""
         event = self.execute_extensions_methods("on_call_voice_gateway_event", event, cache=True)[0]
-        if event["op"] == "USER_SPEAK":
+        if event["op"] == "USER_SPEAKING":
+            if not event["user_id"]:   # its me
+                self.me_speaking = event["speaking"]
+                if self.voice_call_list_open:
+                    self.view_voice_call_list()
+                return
             for num, participant in enumerate(self.call_participants):
                 if participant["user_id"] == event["user_id"] and participant["name"]:
                     self.call_participants[num]["speaking"] = event["speaking"]
+                    if self.voice_call_list_open:
+                        self.view_voice_call_list()
+                    break
 
         elif event["op"] == "USER_JOIN":
             self.stop_ringing()
@@ -8610,6 +8620,7 @@ class Donacord:
                 "muted": user[3],
                 "speaking": False,
             })
+        self.me_speaking = False
 
         self.joining_call = True
 

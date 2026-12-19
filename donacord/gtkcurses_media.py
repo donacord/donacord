@@ -163,6 +163,8 @@ class GtkCursesMedia:
 
     def set_my_user(self, new_data):
         """Update my user avatar"""
+        if not new_data:
+            return
         self.my_id = new_data["id"]
         self.my_avatar_id = new_data["extra"].get("avatar")
 
