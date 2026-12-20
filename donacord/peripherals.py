@@ -27,7 +27,7 @@ if "bsd" in sys.platform:
     sys.platform = "linux"
 
 logger = logging.getLogger(__name__)
-REPO_OWNER = "sparklost"
+REPO_OWNER = "donacord"
 try:
     import __main__
     APP_NAME = __main__.APP_NAME   # set in main.py

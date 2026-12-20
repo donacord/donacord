@@ -154,7 +154,7 @@ print(json.dumps(decoded, indent=2))
 ## Recommended easy route for package maintainers
 To keep things simple, there is official install script for donacord. This script lets user choose how, where and what kind of donacord to install.  
 The easiest way to package donacord is to not package it at all, but instead package this bash install script, then maintain it.  
-The script can be found here: https://github.com/sparklost/donacord/blob/main/tools/install.sh  
+The script can be found here: https://github.com/donacord/donacord/blob/main/tools/install.sh  
 
 Alternatively, if package repository allows it, fetch binaries from releases from official donacord repository. They contain all needed files like documentation, .desktop and icon.  
 If you wish to build actual binary for specific OS/distro, and package repository is not enforcing network isolation during build process, simply run build.py.

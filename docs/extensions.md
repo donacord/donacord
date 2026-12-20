@@ -211,7 +211,7 @@ And then when final response is ready, edit the original interaction with `app.d
 Note that `interaction_token` will expire in 15 minutes.  
 Or delete it with `app.discord.bot_delete_interaction(interaction_token)`.  
 
-Minimal bot implementation is available [here](https://github.com/sparklost/donacord-bot-base) and can be used as a template.  
+Minimal bot implementation is available [here](https://github.com/donacord/donacord-bot-base) and can be used as a template.  
 
 
 ## Checking extensions
@@ -235,7 +235,7 @@ EXT_NAME = "Notify Test"
 EXT_VERSION = "0.1.0"
 EXT_DONACORD_VERSION = "0.9.0"
 EXT_DESCRIPTION = "An extension that sends desktop notification every time someone sends a message containing word 'test'"
-EXT_SOURCE = "https://github.com/sparklost/donacord"
+EXT_SOURCE = "https://github.com/donacord/donacord"
 logger = logging.getLogger(__name__)
 
 

@@ -219,14 +219,14 @@ def main(args):
                 exit_message = str(e.code)
             if e.code and "--manage" not in exit_message:
                 logger.critical(f"Exit with message: {exit_message}")
-                print(f"{exit_message}\nPlease report this error here:\nhttps://github.com/sparklost/donacord/issues\n", file=sys.stderr)
+                print(f"{exit_message}\nPlease report this error here:\nhttps://github.com/donacord/donacord/issues\n", file=sys.stderr)
             else:
                 logger.info(f"Exit with message: {exit_message}")
                 print(f"{exit_message}", file=sys.stderr)
     except Exception as e:
         error = "".join(traceback.format_exception(type(e), e, e.__traceback__))
         logger.critical(f"Exit with error:\n{error}")
-        print(f"{error}\nPlease report this error here:\nhttps://github.com/sparklost/donacord/issues\n", file=sys.stderr)
+        print(f"{error}\nPlease report this error here:\nhttps://github.com/donacord/donacord/issues\n", file=sys.stderr)
         utils.wait_term()
     sys.exit(0)
 

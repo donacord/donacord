@@ -254,7 +254,7 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
     Path to audio file played when user leaves current voice call.
 - `custom_media_player = None`  
     Custom script, command, or path to executable that will be used to play media. Dont forget to make it executable.  
-    Prebuilt script already exists [here](https://github.com/sparklost/donacord/blob/main/tools/donacord-custom-media.sh), configuration instructions are in the script.  
+    Prebuilt script already exists [here](https://github.com/donacord/donacord/blob/main/tools/donacord-custom-media.sh), configuration instructions are in the script.  
     File path will be passed as first argument. Do not use command arguments, write wrapper script that will pass file to it.  
     If paired with `custom_media_hint`, the script can be made to decide between multiple media players based on media type.
 - `custom_media_blacklist = None`  
@@ -296,7 +296,7 @@ Also see [keybindings configuration](keybindings.md#configuring-keybindings).
 - `custom_user_agent = None`  
     Custom [user agent string](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/User-Agent) for `client_properties`.  
     Default user agent is Firefox for `anonymous` and discord desktop client for `default` client properties.  
-    User agent should not be changed unless the [default ones](https://github.com/sparklost/donacord/blob/main/donacord/client_properties.py) are very outdated.  
+    User agent should not be changed unless the [default ones](https://github.com/donacord/donacord/blob/main/donacord/client_properties.py) are very outdated.  
     Setting wrong user agent can make you more suspicious to discord spam filter! Make sure user agent string matches your OS.
 - `send_x_super_properties = True`  
     Enable sending X-Super-Properties header containing system information. May reduce suspicion risk.  

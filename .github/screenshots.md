@@ -1,19 +1,19 @@
 <div align="center">
 <h1>Donacord Screenshots</h1>
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#features">Features</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/.github/screenshots.md">Screenshots</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/wiki.md">Wiki</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/configuration.md">Config</a> |
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#installing">Installing</a> |
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#building">Building</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/extensions.md">Extensions</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/faq.md">FAQ</a> |
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#features">Features</a> |
+<a href="https://github.com/donacord/donacord/blob/main/.github/screenshots.md">Screenshots</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/wiki.md">Wiki</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/configuration.md">Config</a> |
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#installing">Installing</a> |
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#building">Building</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/extensions.md">Extensions</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/faq.md">FAQ</a> |
 <a href="https://discord.gg/judQSxw5K2">Discord</a> |
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#support">Support</a>
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#support">Support</a>
 <hr><br>
 <b>Standard theme:</b><br>
 <img src="./screenshots/01.png" alt="Standard theme" width="864">
-<br>(Note: kitty protocol images can be setup with this extensions: <a href="github.com/sparklost/donacord-image-inline">1</a>, <a href="github.com/sparklost/donacord-image-pfp">2</a>, <a href="github.com/sparklost/donacord-image-emoji">3</a>)
+<br>(Note: kitty protocol images can be setup with this extensions: <a href="github.com/donacord/donacord-image-inline">1</a>, <a href="github.com/donacord/donacord-image-pfp">2</a>, <a href="github.com/donacord/donacord-image-emoji">3</a>)
 <br><br>
 <b>Donacord-GUI:</b><br>
 <img src="./screenshots/09.png" alt="Donacord-GUI" width="800">

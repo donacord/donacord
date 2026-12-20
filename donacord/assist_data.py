@@ -115,7 +115,7 @@ ABOUT = """# ABOUT
 Donacord %ver
 Feature rich discord TUI client
 Official source:
-https://github.com/sparklost/donacord
+https://github.com/donacord/donacord
 
 # CREDITS
 Created by SparkLost

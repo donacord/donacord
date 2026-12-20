@@ -13,8 +13,8 @@ uses_gtkcurses = hasattr(curses, "GTKCURSES")
 
 TOC_WIDTH = 20
 MAX_TEXT_WIDTH = 100
-REPO = "https://raw.githubusercontent.com/sparklost/donacord/main/"
-WIKI = "https://raw.githubusercontent.com/sparklost/donacord/main/docs/"
+REPO = "https://raw.githubusercontent.com/donacord/donacord/main/"
+WIKI = "https://raw.githubusercontent.com/donacord/donacord/main/docs/"
 PAGES = [
     ("README", REPO + "README.md"),
     ("Wiki", WIKI + "wiki.md"),
@@ -24,7 +24,7 @@ PAGES = [
     (" - Configuration", WIKI + "configuration.md"),
     (" - FAQ", WIKI + "faq.md"),
     (" - Extensions", WIKI + "extensions.md"),
-    (" - Dev notes", "https://raw.githubusercontent.com/sparklost/donacord/main/.github/CONTRIBUTING.md"),
+    (" - Dev notes", "https://raw.githubusercontent.com/donacord/donacord/main/.github/CONTRIBUTING.md"),
 ]
 DOWNLOAD_DIR = os.path.join(os.path.expanduser(peripherals.config_path), "docs")
 DOC_DIRS = ("/usr/share/doc/donacord", "./documentation", DOWNLOAD_DIR)

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 
 # run this script using cur or wgetl:
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/sparklost/donacord/main/tools/install.sh)"
-#   bash -c "$(wget -qO- https://raw.githubusercontent.com/sparklost/donacord/main/tools/install.sh)"
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/donacord/donacord/main/tools/install.sh)"
+#   bash -c "$(wget -qO- https://raw.githubusercontent.com/donacord/donacord/main/tools/install.sh)"
 # or download script then run it:
-#   wget https://raw.githubusercontent.com/sparklost/donacord/main/tools/install.sh
+#   wget https://raw.githubusercontent.com/donacord/donacord/main/tools/install.sh
 #   bash install.sh
 
 set -e
 
-REPO_OWNER="sparklost"
+REPO_OWNER="donacord"
 APP_NAME="donacord"
 APP_NAME_CAP="Donacord"
 NIGHTLY_REPO="donacord/donacord-nightly"
@@ -226,14 +226,16 @@ if [[ -z "$ACTION" ]]; then
         echo -e "  ${CYAN}$(( ${#FOUND_BINS[@]} + 2 )))${NC} Open $APP_NAME repository"
         echo -e "  ${CYAN}$(( ${#FOUND_BINS[@]} + 3 )))${NC} Report a bug"
         echo -e "  ${CYAN}$(( ${#FOUND_BINS[@]} + 4 )))${NC} Join $APP_NAME discord server"
+        echo -e "  ${CYAN}$(( ${#FOUND_BINS[@]} + 4 )))${NC} Support the project"
         echo -en "Choice [${CYAN}1${NC}] (q to quit): "
         read BINARY
         BINARY=${BINARY:-1}
         [[ "$BINARY" =~ ^[qQ]$ ]] && exit 0
 
-        [[ "$BINARY" == "$((${#FOUND_BINS[@]} + 2))" ]] && { open_url "https://github.com/sparklost/donacord"; exit 0; }
-        [[ "$BINARY" == "$((${#FOUND_BINS[@]} + 3))" ]] && { open_url "https://github.com/sparklost/donacord/issues"; exit 0; }
+        [[ "$BINARY" == "$((${#FOUND_BINS[@]} + 2))" ]] && { open_url "https://github.com/donacord/donacord"; exit 0; }
+        [[ "$BINARY" == "$((${#FOUND_BINS[@]} + 3))" ]] && { open_url "https://github.com/donacord/donacord/issues"; exit 0; }
         [[ "$BINARY" == "$((${#FOUND_BINS[@]} + 4))" ]] && { open_url "https://discord.gg/judQSxw5K2"; exit 0; }
+        [[ "$BINARY" == "$((${#FOUND_BINS[@]} + 5))" ]] && { open_url "https://ko-fi.com/sparklost"; exit 0; }
 
         if [[ "$BINARY" -le "${#FOUND_BINS[@]}" ]]; then
             INSTALLED_PATH="${FOUND_BINS[$((BINARY-1))]}"

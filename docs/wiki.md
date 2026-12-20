@@ -1,15 +1,15 @@
 <div align="center">
 <h1>Donacord Wiki</h1>
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#features">Features</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/.github/screenshots.md">Screenshots</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/wiki.md">Wiki</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/configuration.md">Config</a> |
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#installing">Installing</a> |
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#building">Building</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/extensions.md">Extensions</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/faq.md">FAQ</a> |
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#features">Features</a> |
+<a href="https://github.com/donacord/donacord/blob/main/.github/screenshots.md">Screenshots</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/wiki.md">Wiki</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/configuration.md">Config</a> |
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#installing">Installing</a> |
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#building">Building</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/extensions.md">Extensions</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/faq.md">FAQ</a> |
 <a href="https://discord.gg/judQSxw5K2">Discord</a> |
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#support">Support</a>
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#support">Support</a>
 <hr><br>
 </div>
 

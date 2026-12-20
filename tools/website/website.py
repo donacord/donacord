@@ -11,8 +11,8 @@ SIDEBAR_WIDTH = 20
 MAX_TEXT_WIDTH = 100
 CHAR_HEIGHT = 20
 BUNDLE = "repo/"
-REPO = "https://raw.githubusercontent.com/sparklost/donacord/main/"
-WIKI = "https://raw.githubusercontent.com/sparklost/donacord/main/docs/"
+REPO = "https://raw.githubusercontent.com/donacord/donacord/main/"
+WIKI = "https://raw.githubusercontent.com/donacord/donacord/main/docs/"
 PAGES = [
     ("Home", "home"),
     ("README", REPO + "README.md"),
@@ -23,19 +23,19 @@ PAGES = [
     (" - Configuration", WIKI + "configuration.md"),
     (" - FAQ", WIKI + "faq.md"),
     (" - Extensions", WIKI + "extensions.md"),
-    (" - Dev notes", "https://raw.githubusercontent.com/sparklost/donacord/main/.github/CONTRIBUTING.md"),
+    (" - Dev notes", "https://raw.githubusercontent.com/donacord/donacord/main/.github/CONTRIBUTING.md"),
 ]
-REPO_URL = "https://github.com/sparklost/donacord"
+REPO_URL = "https://github.com/donacord/donacord"
 EXTENSIONS_URL = "https://github.com/topics/donacord-extension"
-DONAFLUX_URL = "https://github.com/sparklost/donaflux"
-RELEASES_URL = "https://github.com/sparklost/donacord/releases"
-INSTALL_CMD = 'bash -c "$(curl -fsSL https://raw.githubusercontent.com/sparklost/donacord/main/tools/install.sh)"'
+DONAFLUX_URL = "https://github.com/donacord/donaflux"
+RELEASES_URL = "https://github.com/donacord/donacord/releases"
+INSTALL_CMD = 'bash -c "$(curl -fsSL https://raw.githubusercontent.com/donacord/donacord/main/tools/install.sh)"'
 DISCORD_URL = "https://discord.gg/judQSxw5K2"
 FLUXER_URL = "https://fluxer.gg/FcwnOUZZ"
 SPACEBAR_URL = "https://sbar.fyi/i/L6cqcU?instance=https%3A%2F%2Fspacebar.chat"
-BUG_URL = "https://github.com/sparklost/donacord/issues"
+BUG_URL = "https://github.com/donacord/donacord/issues"
 NIGHTLY_URL = "https://github.com/donacord/donacord-nightly/releases"
-RPC_URL = "https://github.com/sparklost/donacord-rpc"
+RPC_URL = "https://github.com/donacord/donacord-rpc"
 DONATE_URL = "https://ko-fi.com/sparklost"
 HOME_MD = f"""Hi! I don't know how to make websites. I only know how to make TUIs, so you get this instead.
 

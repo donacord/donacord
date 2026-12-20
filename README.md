@@ -1,33 +1,33 @@
 <div align="center">
 <h1>Donacord</h1>
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#features">Features</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/.github/screenshots.md">Screenshots</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/wiki.md">Wiki</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/configuration.md">Config</a> |
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#installing">Installing</a> |
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#building">Building</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/extensions.md">Extensions</a> |
-<a href="https://github.com/sparklost/donacord/blob/main/docs/faq.md">FAQ</a> |
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#features">Features</a> |
+<a href="https://github.com/donacord/donacord/blob/main/.github/screenshots.md">Screenshots</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/wiki.md">Wiki</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/configuration.md">Config</a> |
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#installing">Installing</a> |
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#building">Building</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/extensions.md">Extensions</a> |
+<a href="https://github.com/donacord/donacord/blob/main/docs/faq.md">FAQ</a> |
 <a href="https://discord.gg/judQSxw5K2">Discord</a> |
-<a href="https://github.com/sparklost/donacord?tab=readme-ov-file#support">Support</a>
+<a href="https://github.com/donacord/donacord?tab=readme-ov-file#support">Support</a>
 <img src="./.github/screenshots/01.png" alt="Screenshot 1" width="864">
 </div>
 
 Donacord is a third-party feature rich Discord client, running entirely in terminal (or in its own GTK3 window).  
 Built with Python and ncurses, Donacord delivers a lightweight yet powerful experience without compromising on performance ([Python performance misconceptions](docs/faq.md#note-on-python-performance-misconceptions)).  
 Beyond its built-in features, Donacord provides a powerful extension API, allowing users to extend its functionality and even create real Discord bots.  
-[More screenshots](https://github.com/sparklost/donacord/blob/main/.github/screenshots.md). [Nightly releases](https://github.com/donacord/donacord-nightly/releases).  
+[More screenshots](https://github.com/donacord/donacord/blob/main/.github/screenshots.md). [Nightly releases](https://github.com/donacord/donacord-nightly/releases).  
 Official donacord will always stay **purely human project**.  
 Donacord is source-available licensed, and thus not open source, more details [here](docs/faq.md#source-available-license).  
 
 
 ## Features
 - Extremely low CPU and RAM usage (see [RAM usage](docs/faq.md#ram-usage))
-- Discord, [Spacebar](https://spacebar.chat/) (native) and [fluxer](https://fluxer.com/) (through [extension](https://github.com/sparklost/donaflux)) support
+- Discord, [Spacebar](https://spacebar.chat/) (native) and [fluxer](https://fluxer.com/) (through [extension](https://github.com/donacord/donaflux)) support
 - Vim-mode
 - Integrated RPC (only Rich Presence) and game detection
 - Mouse controls
-- Kitty and sixel protocol images, pfp, emoji (through extensions: [kitty](https://github.com/sparklost/donacord-image-kitty), [sixel](https://github.com/sparklost/donacord-image-sixel))
+- Kitty and sixel protocol images, pfp, emoji (through extensions: [kitty](https://github.com/donacord/donacord-image-kitty), [sixel](https://github.com/donacord/donacord-image-sixel))
 - Login with email, MFA, QR code, or paste token
 - Voice calls
     - Audio noise suppression with RNNoise
@@ -37,7 +37,7 @@ Donacord is source-available licensed, and thus not open source, more details [h
     - Customizable video properties
     - Global push-to-talk (Linux X11/Wayland and Windows)
 - Desktop notifications
-- Inline images (pixelated/ascii-art/[kitty-protocol](https://github.com/sparklost/donacord-image-inline))
+- Inline images (pixelated/ascii-art/[kitty-protocol](https://github.com/donacord/donacord-image-inline))
 - View images, gifs, videos, audio, stickers and YouTube with ASCII art or in external app
 - Download/upload attachments
 - Select message and: reply, edit, delete, go to replied, react, vote in a poll...
@@ -117,7 +117,7 @@ Donacord is source-available licensed, and thus not open source, more details [h
 ## Installing
 ### Linux
 - Install script (**recommended**)
-    - `bash -c "$(curl -fsSL https://raw.githubusercontent.com/sparklost/donacord/main/tools/install.sh)"`
+    - `bash -c "$(curl -fsSL https://raw.githubusercontent.com/donacord/donacord/main/tools/install.sh)"`
     - The script interactively manages multiple installations, install/build/modify/uninstall
 - Pre-built binaries are available in releases  
     Binaries are built on Ubuntu-like distro with `--custom-python --nuitka` build script options with clang, meaning they are maximally optimized.
@@ -148,7 +148,7 @@ Optional dependency for spellchecking: [aspell](https://github.com/adamyg/aspell
 - Pre-built binaries (built with pyinstaller and clang) are available in releases
 - [Build](#building) donacord, standalone executable can be found in `./dist/`.  
 - Install script (installs binary from latest release or updates existing):
-    - `bash -c "$(curl -fsSL https://raw.githubusercontent.com/sparklost/donacord/main/tools/install.sh)"`
+    - `bash -c "$(curl -fsSL https://raw.githubusercontent.com/donacord/donacord/main/tools/install.sh)"`
     - The script interactively manages multiple installations, install/build/modify/uninstall
 Optional dependency for spellchecking: `aspell`. Can be installed with: `brew aspell`.  
 
@@ -168,7 +168,7 @@ Optional dependency for spellchecking: `aspell`. Can be installed with: `brew as
 - `imagemagick` - To make notification images round; only needed for donacord-lite.
 - `x11-utils` - Screen share on X11 Linux desktops
 - `xdg-desktop-portal-*` (gnome, kde, wlr) and `gst-launch-1.0` - Screen share on Wayland Linux desktops
-- `source-highlight` or `python-pygments` - Code block syntax highlighting (Alternatively use [this extension](https://github.com/sparklost/donacord-pygments-syntax)).
+- `source-highlight` or `python-pygments` - Code block syntax highlighting (Alternatively use [this extension](https://github.com/donacord/donacord-pygments-syntax)).
 - `rnnoise` - Noise suppression in voice calls (or use `--bundle-rnnoise` build.py arg)
 - `libopus` - Needed for voice calls only if donacord is built without bundled libopus
 - `GTK3` - Only required for `donacord-gui` (windowed mode), not needed for prebuilt binaries only on windows
@@ -185,7 +185,7 @@ To toggle [windowed mode](docs/faq.md#gui-windowed-mode) run: `python build.py -
 ### Build steps
 1. Install [Python](https://www.python.org/) 3.12 or later
 2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) (optional)
-1. Clone this repository: `git clone https://github.com/sparklost/donacord.git` or download zip and unzip it
+1. Clone this repository: `git clone https://github.com/donacord/donacord.git` or download zip and unzip it
 3. `cd donacord`
 4. On BSD systems, rust might be required to build some dependencies, check [building-without-rust](#building-without-rust).
 5. run build script: `python build.py`

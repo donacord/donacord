@@ -96,7 +96,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: ${{ inputs.ref && 'sparklost/donacord' || github.repository }}
+          repository: ${{ inputs.ref && 'donacord/donacord' || github.repository }}
           ref: ${{ inputs.ref }}
 
       - name: Cache Nuitka
@@ -283,7 +283,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: ${{ inputs.ref && 'sparklost/donacord' || github.repository }}
+          repository: ${{ inputs.ref && 'donacord/donacord' || github.repository }}
           ref: ${{ inputs.ref }}
 
       - name: Cache Nuitka
@@ -407,7 +407,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: ${{ inputs.ref && 'sparklost/donacord' || github.repository }}
+          repository: ${{ inputs.ref && 'donacord/donacord' || github.repository }}
           ref: ${{ inputs.ref }}
 
       - name: Install system dependencies
@@ -489,7 +489,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: ${{ inputs.ref && 'sparklost/donacord' || github.repository }}
+          repository: ${{ inputs.ref && 'donacord/donacord' || github.repository }}
           ref: ${{ inputs.ref }}
 
       - name: Install system dependencies
