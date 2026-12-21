@@ -273,7 +273,7 @@ def main_tui(screen, config):
         # input
         action = None
         target = selected
-        key = get_key(screen)   # screen.getch()
+        key = get_key(screen, backspace_code)   # screen.getch()
         message = ""
 
         # mouse

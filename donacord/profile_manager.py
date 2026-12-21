@@ -19,9 +19,6 @@ from donacord import peripherals, utils
 if sys.platform == "win32":
     import pywintypes
     import win32cred
-    BACKSPACE = 8
-else:
-    BACKSPACE = curses.KEY_BACKSPACE
 if sys.platform.startswith("android"):
     sys.platform = "linux"
 if "bsd" in sys.platform:
@@ -1047,7 +1044,7 @@ def text_prompt(screen, description_text, prompts, init=None, mask=None, prompt_
                 proceed = True
                 break
 
-        elif key in (BACKSPACE, 127, "BACKSPACE") and input_index > 0:
+        elif key in (8, 127, 263, "BACKSPACE") and input_index > 0:
             texts[selected] = texts[selected][:input_index-1] + texts[selected][input_index:]
             input_index -= 1
 

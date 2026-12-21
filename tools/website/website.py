@@ -59,7 +59,7 @@ HOME_MD = f"""Hi! I don't know how to make websites. I only know how to make TUI
 - [Source Code]({REPO_URL})
 - [Report a Bug]({BUG_URL})
 - [Join the Official Discord server]({DISCORD_URL})
-- [Join the Official FLuxer server]({FLUXER_URL})
+- [Join the Official Fluxer server]({FLUXER_URL})
 - [Join the Official Spacebar server]({SPACEBAR_URL})
 - [Donacord-RPC]({RPC_URL}) — Miniature RPC-only client
 

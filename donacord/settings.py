@@ -13,11 +13,6 @@ from donacord import keybinding
 from donacord.config import update_config
 from donacord.settings_desc import SETTINGS_DESCRIPTIONS
 
-if sys.platform == "win32":
-    BACKSPACE = 8
-else:
-    BACKSPACE = curses.KEY_BACKSPACE
-
 BUTTONS = ("Edit", "Reset", "Save", "Save and Exit", "Discard")
 HINT = "Type or Enter to edit, Left/Right/Space for buttons, Esc to revert selected or exit"
 COLOR_SELECTED = (233, 255)
@@ -215,7 +210,7 @@ def main_tui(screen, config_data, defaults, title):
         # input
         action = None
         target = selected
-        key = get_key(screen)   # screen.getch()
+        key = get_key(screen, backspace_code)   # screen.getch()
         printable = ""
         edited = False
         if key in (32, " "):
@@ -291,7 +286,7 @@ def main_tui(screen, config_data, defaults, title):
                 selected_button = min(selected_button + 1, len(BUTTONS) - 1)
         elif key in (32, " ") and not editing:
             action = selected_button
-        elif editing and key in (BACKSPACE, 127, "BACKSPACE"):
+        elif editing and key in (8, 127, 263, "BACKSPACE"):
             if cursor > 0:
                 text = text[:cursor - 1] + text[cursor:]
                 cursor -= 1
