@@ -58,6 +58,8 @@ NAME_PROMPT_TEXT = f""" Profile name is just an identifier for tokens for differ
 """
 TOKEN_PROMPT_TEXT = f""" Token is required to access Discord through your account without logging-in.
 
+WARNING: Using this login method may raise suspicion and cause password reset.
+
  Obtaining your token:
  1. Open Discord in browser.
  2. Open developer tools ('F12' or 'Ctrl+Shift+I' on Chrome and Firefox).
@@ -81,21 +83,22 @@ SOURCE_PROMPT_TEXT = (
     FULL_HINT,
 )
 SOURCE_PROMPT_OPTIONS = ("Keyring", "Plaintext")
-SELECT_LOGIN_TEXT = (
+SELECT_LOGIN_TEXT = [
     "Select login method:",
     "", "", "", "", "",
     FULL_HINT,
-)
+]
 LOGIN_OPTIONS = (
-    "Paste token",
+    "Keep old login",
     "Email/phone number and password",
     "Scan QR code",
+    "Paste token (not recommended)",
 )
+LOGIN_OPTIONS_VAL = (900, 200, 300, 100)
 EMAIL_LOGIN_TEXT = f""" Login with your email/phone number and password.
 
  Credentials will never be saved to disk.
  They are only used to obtain token which will be stored for later use.
- WARNING: It is recommended to use "Paste token" method.
  Verify on github issues and with other custom clients that there are no recent
  reports of discord banning accounts for using login with email.
  If using phone number, it must be E.164-formatted (the one with + at the start).
@@ -640,10 +643,14 @@ def manage_profile(screen, have_keyring, config, editing_profile=None):
                 return profile, False
 
         elif step == 2:   # select login method
-            # 100 - paste token, 200 - email and, 300 - qr code
-            selection, proceed = select_prompt(screen, SELECT_LOGIN_TEXT, LOGIN_OPTIONS, -4)
+            # 100 - paste token, 200 - email and, 300 - qr code, 900 - skip
+            start = 0 if editing_profile else 1
+            sel_txt = SELECT_LOGIN_TEXT.copy()
+            if editing_profile:
+                sel_txt.insert(1, "")
+            selection, proceed = select_prompt(screen, sel_txt, LOGIN_OPTIONS[start:], -5 + start)
             if proceed:
-                set_step((selection + 1) * 100)
+                set_step(LOGIN_OPTIONS_VAL[start:][selection])
             else:
                 prev_step()
 

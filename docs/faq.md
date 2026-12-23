@@ -1,16 +1,8 @@
 ## FAQ
 
-### Obtaining your Discord token
-1. Open Discord in browser.
-2. Open developer tools (`F12` or `Ctrl+Shift+I` on Chrome and Firefox).
-3. Go to the `Network` tab then refresh the page.
-4. In the 'Filter URLs' text box, search `discord.com/api`.
-5. Click on any filtered entry. On the right side, switch to `Header` tab, look for `Authorization`.
-6. Copy value of `Authorization: ...` found under `Request Headers` (right click -> Copy Value)
-7. This is your discord token. **Do not share it!**
-
 ### To further decrease probability of getting banned
 Donacord does its best to avoid causing any suspicious activity, so using it as-is is pretty much enough.
+- Using token paste login method may raise suspicion and cause password reset.
 - Do not use donacord to perform any out-of-ordinary actions (i.e. self-bots). Third party clients can sometimes trip anti-spam heuristic algorithm for catching self-bots.
 - Having violation history, server filter triggers, being recently blocked recent spam-like or any suspicious activity, may trigger discord measures (logout, password reset, adding violation, flagged as spammer...) when connecting with thord party client or sending message.
 - Do not use donacord at the same time with the client from which you copied token from, it might be suspicious to have 2 clients using same token at the same time.
@@ -33,6 +25,16 @@ All CPU-critical components are implemented in Cython with minimal python calls,
 Python was chosen because it enables rapid development.
 Additionally if built with nuitka, custom Python is compiled from source (preferably with clang) with custom compiler flags for performance.
 Full list of optimizations made for donacord can be found [here](../.github/CONTRIBUTING.md#list-of-optimizations).
+
+### Obtaining your Discord token
+WARNING: Using token paste login method may raise suspicion and cause password reset.
+1. Open Discord in browser.
+2. Open developer tools (`F12` or `Ctrl+Shift+I` on Chrome and Firefox).
+3. Go to the `Network` tab then refresh the page.
+4. In the 'Filter URLs' text box, search `discord.com/api`.
+5. Click on any filtered entry. On the right side, switch to `Header` tab, look for `Authorization`.
+6. Copy value of `Authorization: ...` found under `Request Headers` (right click -> Copy Value)
+7. This is your discord token. **Do not share it!**  
 
 ### Recommended terminal size
 Recommended terminal size for proper viewing is minimum 120 columns and 32 rows, for default theme.
