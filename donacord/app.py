@@ -812,6 +812,7 @@ class Donacord:
         self.reset(online=True)
         self.premium = self.gateway.get_premium()
         self.limit_msg_len = LIMIT_MSG_LEN_PREMIUM if self.premium else LIMIT_MSG_LEN
+        self.emoji_skip_premium = False   # for extensions
         guilds = self.gateway.get_guilds()
         if guilds:
             self.guilds = guilds
@@ -3156,6 +3157,7 @@ class Donacord:
                     # dont allow sending message until it expires
 
                 elif not self.disable_sending and not self.forum:
+                    input_text = self.execute_extensions_methods("on_message_send", input_text, cache=True)[0]
                     # check for substitution
                     if input_text.startswith("s/"):
                         self.substitute_in_last_message(input_text)
@@ -3195,7 +3197,6 @@ class Donacord:
                         discord_emoji = input_text.startswith("+:<")
                         self.build_reaction(text_to_send[1 + discord_emoji:], msg_index=msg_index)
                         continue
-                    text_to_send = self.execute_extensions_methods("on_message_send", text_to_send, cache=True)[0]
                     if len(text_to_send) > self.limit_msg_len:
                         self.update_extra_line(f"Can't send a message: text is too long ({self.limit_msg_len - len(text_to_send)})", color=19)
                         self.restore_input_text = (input_text, "standard")
@@ -6403,7 +6404,8 @@ class Donacord:
                 extra_format.append(formatter.fix_line_format_extended(line_format, text))
 
         elif assist_type == 3:   # emoji
-            premium_override = input_context and input_context.split(" ")[0] in self.premium_override_commands
+            premium_override = bool(input_context and input_context.split(" ")[0] in self.premium_override_commands)
+            premium_override |= self.emoji_skip_premium and not input_context and not self.reacting["id"]
             self.assist_found = search.search_emojis(
                 self.gateway.get_emojis(),
                 self.discord.get_settings_proto(2).get("favorite_emojis", {}).get("emojis", []),
@@ -6427,7 +6429,8 @@ class Donacord:
                     extra_format.append(None)
 
         elif assist_type == 4:   # sticker
-            premium_override = input_context and input_context.split(" ")[0] in self.premium_override_commands
+            premium_override = bool(input_context and input_context.split(" ")[0] in self.premium_override_commands)
+            premium_override |= self.emoji_skip_premium and not input_context and not self.reacting["id"]
             if self.config["default_stickers"]:
                 default_stickers = self.discord.get_stickers()
             else:

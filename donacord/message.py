@@ -15,6 +15,7 @@ GIF_PROVIDERS = ("tenor.com/", "giphy.com/", "klipy.com/")
 YOUTUBE_DOMAINS = ("youtube.", "youtu.be")
 
 match_discord_attachment_url = re.compile(r"https:\/\/(?:cdn|media)\.discord(?:app)?\.(?:com|net)\/attachments\/\d+\/\d+\/([^\?\s)\]>]+)(?:\?.+)?")
+match_fake_emoji = re.compile(r"\[([^\[\]]*)\]\((https:\/\/(?:cdn|media)\.discordapp\.(?:com|net)\/emojis\/(\d+)\.(png|gif|webp|jpe?g)(?:\?[^\s)]*)?)\)")
 match_url = re.compile(r"https?:\/\/[\w-]+(?:\.[\w-])+[^\s)\]>]*")
 
 
@@ -32,6 +33,26 @@ def generate_timestamp(timestamp, timestamp_format, unix=False):
 def quote(text):
     """Prefix '> ' to text and to each newline"""
     return f"> {text.replace("\n", "\n> ")}"
+
+
+def replace_fake_emojis(content, embeds):
+    """Convert fake emoji links into discord emojis and remove their embeds"""
+    if not content or "/emojis/" not in content:
+        return content, embeds
+    urls = set()
+
+    def convert(match):
+        label, url, emoji_id, extension = match.groups()
+        urls.add(url)
+        name = re.sub(r"\W", "", label)
+        if len(name) < 2:
+            name = "unknown"
+        animated = "a" if extension == "gif" or "animated=true" in url else ""
+        return f"<{animated}:{name}:{emoji_id}>"
+
+    content = match_fake_emoji.sub(convert, content)
+    embeds = [embed for embed in embeds or [] if embed.get("url") not in urls]
+    return content, embeds
 
 
 def prepare_embeds(embeds, message_content):
@@ -202,6 +223,10 @@ def prepare_message(message):
                 message["referenced_message"]["content"] = f"[Forwarded]: {forwarded.get("content")}"
                 message["referenced_message"]["embeds"] = forwarded.get("embeds")
                 message["referenced_message"]["attachments"] = forwarded.get("attachments")
+            message["referenced_message"]["content"], message["referenced_message"]["embeds"] = replace_fake_emojis(
+                message["referenced_message"]["content"],
+                message["referenced_message"]["embeds"],
+            )
             reference_embeds, _ = prepare_embeds(message["referenced_message"]["embeds"], "")
             for attachment in message["referenced_message"].get("attachments", []):
                 name = attachment["filename"]
@@ -263,6 +288,9 @@ def prepare_message(message):
         poll = prepare_poll(message["poll"])
     else:
         poll = None
+
+    # fake emojis
+    message["content"], message["embeds"] = replace_fake_emojis(message["content"], message["embeds"])
 
     # embeds and attachments
     embeds, new_content = prepare_embeds(message["embeds"], message["content"])
