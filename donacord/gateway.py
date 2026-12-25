@@ -1078,6 +1078,7 @@ class Gateway():
                                 "status": user["status"],
                                 "custom_status": custom_status,
                                 "activities": activities,
+                                "clients": tuple(user.get("client_status", {})),
                             })
                     else:
                         guild = {}
@@ -1103,6 +1104,7 @@ class Gateway():
                             "status": user["status"],
                             "custom_status": custom_status,
                             "activities": activities,
+                            "clients": tuple(user.get("client_status", {})),
                         })
                     # get initial voice states
                     for num, guild in enumerate(data["guilds"]):
@@ -1518,6 +1520,7 @@ class Gateway():
                                 "status": data.get("status"),   # spacebar_fix
                                 "custom_status": custom_status,
                                 "activities": activities,
+                                "clients": tuple(data.get("client_status", {})),
                             }
                             break
                     else:
@@ -1526,6 +1529,7 @@ class Gateway():
                             "status": data.get("status"),   # spacebar_fix
                             "custom_status": custom_status,
                             "activities": activities,
+                            "clients": tuple(data.get("client_status", {})),
                         })
                     self.dm_activities_changed = True
 
