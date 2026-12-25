@@ -3274,9 +3274,8 @@ def generate_extra_window_profile(user_data, user_roles, presence, colors, max_l
         body_format.extend([[(color_standout, 0, 0, 6), (color_status, 1, 8, len(status) + 8)], *[None] * (len(lines) - 1)])
         if presence.get("clients"):
             names = ["VR" if name == "vr" else name.capitalize() for name in presence["clients"]]
-            lines = [f"Devices: {", ".join(names)}"]
-            body.extend(lines)
-            body_format.extend([[(color_standout, 0, 0, 7)], *[None] * (len(lines) - 1)])
+            body.extend([f"Devices: {", ".join(names)}"])
+            body_format.extend([[(color_standout, 0, 0, 7)]])
     else:
         body.append("Status: Offline")
         body_format.append([(color_standout, 0, 0, 6), (color_low, 1, 8, max_len)])
