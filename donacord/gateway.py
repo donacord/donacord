@@ -166,7 +166,7 @@ class Gateway():
         self.proxy = proxy
         self.bot = self.token.startswith("Bot")
         self.run = True
-        self.init = True
+        self.init = bool(self.client_prop)
         self.stop_event = threading.Event()
         self.wait = False
         self.state = 0
