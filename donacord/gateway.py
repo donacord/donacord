@@ -166,7 +166,7 @@ class Gateway():
         self.proxy = proxy
         self.bot = self.token.startswith("Bot")
         self.run = True
-        self.init = bool(self.client_prop)
+        self.init = not self.bot
         self.stop_event = threading.Event()
         self.wait = False
         self.state = 0
@@ -881,7 +881,7 @@ class Gateway():
                     self.consecutive_errors = 0
                     self.resume_gateway_url = data["resume_gateway_url"]
                     self.session_id = data["session_id"]
-                    if QOS_HEARTBEAT:
+                    if QOS_HEARTBEAT and not self.bot:
                         self.qos_token = build_qos_token(data.get("qos_token", None))
                     self.clear_ready_vars()
                     time_log_string = "READY event time profile:\n"
@@ -2085,7 +2085,7 @@ class Gateway():
         self.heartbeat_sent_time = int(time.monotonic())
         time_spent_event_time = int(time.monotonic()) - 1990   # send it 10s after start, then every 30min
         while self.run and not self.wait and self.heartbeat_running:
-            send_time_spent_event = not self.is_spacebar and int(time.monotonic()) - time_spent_event_time >= 1800
+            send_time_spent_event = not self.bot and not self.is_spacebar and int(time.monotonic()) - time_spent_event_time >= 1800
             if send_time_spent_event:
                 self.send({
                     "op": 41,
@@ -2098,7 +2098,7 @@ class Gateway():
                 logger.debug("Sent Time Spent event")
                 time_spent_event_time = int(time.monotonic())
             if time.monotonic() - self.heartbeat_sent_time >= heartbeat_interval_rand or send_time_spent_event:
-                if QOS_HEARTBEAT and not self.is_spacebar:
+                if QOS_HEARTBEAT and not self.bot and not self.is_spacebar:
                     self.send({
                         "op": 1,
                         "d": {
@@ -2148,6 +2148,7 @@ class Gateway():
             payload["d"]["qos_token"] = self.qos_token
         if self.bot:
             payload["d"].pop("capabilities")
+            payload["d"].pop("client_state")
             payload["d"]["intents"] = self.capabilities or DEFAULT_INTENTS
         self.send(payload)
         if self.init:

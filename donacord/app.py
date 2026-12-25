@@ -250,9 +250,9 @@ class Donacord:
         if not config["send_x_super_properties"]:
             client_prop = None
         if self.bot and not self.custom_host:
-            client_prop = None
-            client_prop_gateway = None
             self.user_agent = f"DiscordBot (https://github.com/{peripherals.REPO_OWNER}/{peripherals.TRUE_APP_NAME}, {peripherals.VERSION})"
+            client_prop = None
+            client_prop_gateway = {"user_agent": self.user_agent}
         logger.debug(f"User-Agent: {self.user_agent}")
         self.chat = []
         self.chat.insert(0, f"Connecting to {self.custom_host or "Discord"}")
