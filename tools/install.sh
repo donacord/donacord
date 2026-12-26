@@ -13,7 +13,7 @@ REPO_OWNER="donacord"
 APP_NAME="donacord"
 APP_NAME_CAP="Donacord"
 NIGHTLY_REPO="donacord/donacord-nightly"
-VERSION="1.6.1"
+VERSION="1.6.2"
 VALID_NAMES=("donacord" "donacord-micro" "donacord-mini" "donacord-lite" "donacord-medium" "donacord-full" "donacord-gui")
 APP_ID="com.${REPO_OWNER}.${APP_NAME}"
 

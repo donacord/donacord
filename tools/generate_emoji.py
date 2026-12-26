@@ -16,7 +16,7 @@ HEADER = f"""# {UTC_DATE}
 """
 SKIP_VARIATIONS = False
 APP_NAME = "donacord"
-VERSION = "1.6.1"
+VERSION = "1.6.2"
 HTTP_HEADER = {
     "User-Agent": APP_NAME + "/" + VERSION,   # required by github
     "Accept": "application/vnd.github+json",

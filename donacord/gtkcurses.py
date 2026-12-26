@@ -864,15 +864,19 @@ class GtkTerminalWindow(Gtk.Window):
 
     def on_button_press(self, widget, event):   # noqa
         """Mouse button press events"""
+        if event.button in (8, 9):   # back and forward
+            if event.type == Gdk.EventType.BUTTON_PRESS:
+                modifiers = (
+                    ("C-", Gdk.ModifierType.CONTROL_MASK),
+                    ("M-", Gdk.ModifierType.MOD1_MASK),
+                    ("S-", Gdk.ModifierType.SHIFT_MASK),
+                )
+                mod_prefix = "".join(name for name, mask in modifiers if event.state & mask)
+                event_queue.put(mod_prefix + "MOUSE_BCK" if event.button == 8 else "MOUSE_FWD")
+            return True
         x = int(event.x // self.char_width)
         y = int(event.y // self.char_height)
-        btn = 0
-        if event.button == 1:
-            btn = 0
-        elif event.button == 2:
-            btn = 1
-        elif event.button == 3:
-            btn = 2
+        btn = event.button - 1 if event.button in (2, 3) else 0
         event_queue.put((y, x, btn, True))
         return False
 
@@ -888,6 +892,8 @@ class GtkTerminalWindow(Gtk.Window):
             btn = 1
         elif event.button == 3:
             btn = 2
+        elif event.button in (8, 9):   # back and forward
+            return True
         event_queue.put((y, x, btn, False))
         return False
 
