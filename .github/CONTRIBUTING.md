@@ -179,24 +179,32 @@ In case network isolation is mandatory, and you wish to do it the hard way, here
 - `uv sync --group build` - donacord-lite  
     Will install all dependencies from pyproject.toml under `dependencies` and `build`.
 
-3. Check if numpy without openblas is already installed
+3. Build numpy lite (without openblas)
 - Numpy build can be skipped if its impossible, but binary will be few MB larger.
 - If building with pyinstaller skip numpy build.
 - This command will print `1` if openblas is found in numpy, if thats the case then it has to be built locally (do step 4).
 ```bash
 uv run python -c "import numpy; print(int(numpy.__config__.show_config('dicts')['Build Dependencies']['blas'].get('found', False)))"
 ```
-
-4. Download and build numpy (optional)
 - Set `CFLAGS` and `LDFLAGS` obtained from step 7.
 ```bash
 export CC=clang
 export CXX=clang++
 uv pip install pip
 .venv/bin/python -m pip uninstall --yes numpy
-.venv/bin/python -m pip install --no-cache-dir --no-binary=:all: numpy --config-settings=setup-args=-Dblas=none --config-settings=setup-args=-Dlapack=none --config-settings=setup-args=-Dallow-noblas=true
+.venv/bin/python -m pip install --no-cache-dir --no-binary=:all: numpy --config-settings=setup-args=-Dblas=none --config-settings=setup-args=-Dlapack=none --config-settings=setup-args=-Dallow-noblas=true --config-settings=setup-args=-Dcpu-dispatch=none --config-settings=setup-args=-Db_lto=true
 uv pip uninstall pip
 ```
+
+4. Build libopus.so and librnnoise.so
+- Use same compiler setup as above
+- Move .so files under exact `libopus.so` and `librnnoise.so` names in donacord directory.
+
+5. Build pyav libraries
+- Build x265 and libxcb with same compiler setup as above
+- Refer to `tools/build_av_libs.sh` for compile options
+- Replace all built .so in `./.venv/lib/python3.XX/site-packages/av.libs/`
+- Run patchelf to relink
 
 5. Build cython extensions
 - Compiler args are set in the setup.py, so no need to set them as env vars.
